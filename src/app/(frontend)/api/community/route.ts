@@ -26,9 +26,19 @@ const number = (v:unknown, fallback=0) => {
   const n = Number(v ?? fallback)
   return Number.isInteger(n) && n>=0 && n<=1000000 ? n : fail('请输入有效的非负整数。')
 }
+// The Figma/Payload backend env is injected by the Make runtime. When the app is
+// started outside that runtime (e.g. a plain local `pnpm dev` with no Payload
+// backend provisioned) buildFigmaConfig rejects with this error before any data
+// can be read. Treat it as an expected "data service not configured" state
+// rather than an unexpected server error so the UI can explain the situation
+// without spamming the server/browser console on every request.
+const platformUnconfigured = (err: unknown) =>
+  err instanceof Error && /FigmaEnvironmentError|Environment ID could not be resolved|FIGMA_EID/i.test(`${err.name} ${err.message}`)
+
 const problem = (err:unknown) => {
   if (err instanceof APIError) return response({error:err.isPublic || err.status===400 ? err.message : err.status===403 ? '没有权限执行此操作。' : err.status===404 ? '未找到该记录。' : '操作失败，请检查表单后重试。'},err.status)
   if (err instanceof Error && /^(该|请先|请选择|报名名额|回复对象|请按)/.test(err.message)) return response({error:err.message},400)
+  if (platformUnconfigured(err)) return response({error:'数据服务尚未连接：当前运行环境缺少 Figma/Payload 平台配置（FIGMA_EID 等），请在 Figma Make 环境中运行并连接后端后重试。'},503)
   console.error('Community operation failed',err instanceof Error ? err.message : 'unknown')
   return response({error:'服务暂时不可用，请稍后重试。'},500)
 }

@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react'
 import { feedbackFields, feedbackStates, feedbackTypes, identities, testState } from '@/lib/community-model'
 import { Avatar, Badge, Btn, displayDate, Empty, eq, field, Form, type FormField, Head, Modal, opts, panel, Pick, ProductIcon, Rich, type Row, SectionTitle, Tabs } from './community-ui'
 import { PostList, ProgressRail, Side, useCommunity } from './community'
-import { HeroArt, Icon } from './visuals'
+import { BrandLogo, HeroArt, Icon } from './visuals'
 
 function useQuery() {
   return useSearchParams()
@@ -51,7 +51,7 @@ export function Login({protectedPath,staffOnly}:{protectedPath?:string;staffOnly
   const next=protectedPath??q.get('next')??'/'
   const target=admin?'/manage':next.startsWith('/')&&!next.startsWith('//')&&!next.includes('\\')?next:'/'
   return <div className="mx-auto mt-5 grid max-w-[920px] overflow-hidden rounded-[14px] border border-line bg-white shadow-[0_10px_36px_#22345b10] md:grid-cols-[.85fr_1fr]">
-    <div className="relative isolate overflow-hidden bg-[#edf4ff] p-7 sm:p-10"><span className="grid size-11 place-items-center rounded-xl bg-brand text-white"><Icon name="logo" size={27}/></span><p className="mt-5 font-mono text-xs font-bold tracking-[.14em] text-brand">GUOGAO COMMUNITY</p><h1 className="mt-2 text-3xl font-black">{admin?'社区管理后台':'与科研伙伴一起共创'}</h1><p className="mt-3 text-sm leading-7 text-muted">{admin?'此入口仅面向拥有社区管理权限的账号。':'用真实的科研体验推动产品进步。登录即可发帖、参与内测和跟进产品反馈。'}</p><div className="mt-5 hidden h-48 md:block"><HeroArt mini/></div></div>
+    <div className="relative isolate overflow-hidden bg-[#edf4ff] p-7 sm:p-10"><BrandLogo size={44}/><p className="mt-5 font-mono text-xs font-bold tracking-[.14em] text-brand">GUOGAO COMMUNITY</p><h1 className="mt-2 text-3xl font-black">{admin?'社区管理后台':'与科研伙伴一起共创'}</h1><p className="mt-3 text-sm leading-7 text-muted">{admin?'此入口仅面向拥有社区管理权限的账号。':'用真实的科研体验推动产品进步。登录即可发帖、参与内测和跟进产品反馈。'}</p><div className="mt-5 hidden h-48 md:block"><HeroArt mini/></div></div>
     <div className="p-6 sm:p-9"><h2 className="text-xl font-extrabold">{reg?'创建社区账号':admin?'管理员登录':'社区账号登录'}</h2>{me&&<p className="mt-2 text-sm text-muted">当前账号：{me.name}，下方可切换身份。</p>}<div className="mt-4">
       <Form key={`${reg}-${account}`} fields={[...(reg?[{name:'name',label:'昵称',required:true}]:[]),{name:'username',label:'账号',required:true,initial:account,placeholder:'请输入账号'},{name:'password',label:'密码',type:'password',required:true,initial:account?'Demo1234':'',placeholder:'请输入密码'}]} submit={reg?'注册并登录':'登录'} onSave={async fields=>{if(reg)await save('register',undefined,fields);await save('login',undefined,{...fields,staff:admin});flash('登录成功');go(target)}}/>
     </div><div className="mt-5 rounded-lg border border-line bg-canvas px-3 py-2"><p className="text-sm font-bold">比赛演示账号 <span className="font-normal text-muted">· 统一密码 Demo1234</span></p><div className="mt-1 flex flex-wrap gap-1">{(admin?['admin']:['user01','user02','admin']).map(u=><Btn key={u} kind="plain" pressed={account===u} onClick={()=>{setReg(false);setAccount(u)}}>{u}</Btn>)}</div></div><div className="mt-3 flex flex-wrap gap-3">{!admin&&<Btn kind="plain" onClick={()=>{setAccount('');setReg(!reg)}}>{reg?'返回登录':'创建账号'}</Btn>}<Btn kind="plain" href={admin?'/login':'/login?mode=staff'}>{admin?'用户登录入口':'管理后台入口'}</Btn></div></div>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Icon } from './visuals'
+import { BrandLogo, Icon } from './visuals'
 import type { Domain } from '@/lib/community-model'
 
 export type Row = {id:string|number;[key:string]:any}
@@ -21,7 +21,7 @@ export function Badge({children,tone}:{children:ReactNode;tone?:string}) {
 }
 export function Avatar({name,official=false}:{name?:string;official?:boolean}) {
   const color=official?'bg-[#e3edff] text-brand':(name?.charCodeAt(0)??0)%2?'bg-[#efe8fd] text-[#663f9e]':'bg-[#dff3ee] text-[#216c5e]'
-  return <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${color}`}>{official?<Icon name="logo" size={17}/>:name?.slice(0,1)??'访'}</span>
+  return <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${color}`}>{official?<BrandLogo size={20}/>:name?.slice(0,1)??'访'}</span>
 }
 export function ProductIcon({icon='spark'}:{icon?:string}) {
   const colors:Record<string,string>={spark:'bg-[#e8f0ff] text-[#245bd5]',book:'bg-[#f1ebff] text-[#6842ce]',chart:'bg-[#e3f5ef] text-[#0f775f]',layers:'bg-[#fff1df] text-[#99510c]',play:'bg-[#fcebf0] text-[#a3325c]'}

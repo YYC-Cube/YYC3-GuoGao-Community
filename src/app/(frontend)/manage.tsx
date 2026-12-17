@@ -7,7 +7,7 @@ import { activityStates, feedbackStates, feedbackTypes, participationStates, rev
 import { useCommunity } from './community'
 import { Avatar, Badge, Btn, displayDate, Empty, eq, field, Form, type FormField, Modal, opts, panel, Pick, type Row, SectionTitle } from './community-ui'
 import { FeedbackDetail, Login } from './public-views'
-import { Icon } from './visuals'
+import { BrandLogo, Icon } from './visuals'
 
 const pages=[
   ['概览','工作台','dashboard','grid'],
@@ -30,7 +30,7 @@ export function Manage({id}:{id?:string}) {
   const detail = id?.startsWith('f-')?get('feedback',id.slice(2)):undefined
   return <div className="min-h-screen lg:grid lg:grid-cols-[222px_minmax(0,1fr)]">
     <aside className="bg-[#132340] px-3 py-4 text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-      <Link href="/manage" className="mb-5 flex items-center gap-2.5 px-2"><span className="grid size-9 place-items-center rounded-lg bg-brand"><Icon name="logo" size={23}/></span><span><b className="block text-[15px]">社区管理后台</b><span className="font-mono text-xs tracking-wider text-[#b8ccef]">GUOGAO OPERATIONS</span></span></Link>
+      <Link href="/manage" className="mb-5 flex items-center gap-2.5 px-2"><BrandLogo size={36}/><span><b className="block text-[15px]">社区管理后台</b><span className="font-mono text-xs tracking-wider text-[#b8ccef]">GUOGAO OPERATIONS</span></span></Link>
       <nav aria-label="后台菜单" className="flex flex-wrap gap-1 lg:block">{['概览','社区运营','产品共创','基础配置'].map(group=><div key={group} className="contents lg:block lg:pb-3"><p className="hidden px-3 py-2 text-sm font-semibold text-[#bbcbe5] lg:block">{group}</p>{pages.filter(p=>p[0]===group).map(([,l,k,icon])=><Link key={k} href={k==='dashboard'?'/manage':`/manage/${k}`} aria-current={section===k?'page':undefined} className={`flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm font-bold ${section===k?'bg-[#254779] text-white':'text-[#e1ebfa] hover:bg-[#203759]'}`}><Icon name={icon} size={17}/>{l}</Link>)}</div>)}</nav>
     </aside>
     <main className="min-w-0">

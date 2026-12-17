@@ -13,15 +13,29 @@ const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
   "让每一份反馈，推动产品进步。"
-const favicon = makeSiteSettings.icons?.icon ?? "/favicon.svg"
+const favicon = makeSiteSettings.icons?.icon
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(
   makeSiteSettings.analytics?.googleAnalyticsId,
 )
+const icons: Metadata["icons"] = favicon
+  ? { icon: favicon }
+  : {
+      icon: [
+        { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+        { url: "/yyc3-logo-cloud/windows/windows/icon-16.png", sizes: "16x16", type: "image/png" },
+        { url: "/yyc3-logo-cloud/windows/windows/icon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/yyc3-logo-cloud/windows/windows/icon-48.png", sizes: "48x48", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [
+        { url: "/yyc3-logo-cloud/ios/AppIcon.appiconset/Icon-App-60x60@3x.png", sizes: "180x180", type: "image/png" },
+      ],
+    }
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3199",
   ),
   title,
   description,
@@ -29,7 +43,7 @@ export const metadata: Metadata = {
     makeSiteSettings.robots?.index === false
       ? { follow: false, index: false }
       : undefined,
-  icons: favicon ? { icon: favicon } : undefined,
+  icons,
   openGraph: {
     title,
     description,

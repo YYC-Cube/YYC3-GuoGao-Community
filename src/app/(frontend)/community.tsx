@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type FormE
 import type { Domain } from '@/lib/community-model'
 import { testState } from '@/lib/community-model'
 import { Avatar, Badge, Btn, Empty, field, panel, ProductIcon, SectionTitle, Tabs, eq, displayDate, type Row, type Snapshot } from './community-ui'
-import { HeroArt, Icon } from './visuals'
+import { BrandLogo, HeroArt, Icon } from './visuals'
 import { PublicView } from './public-views'
 import { Manage } from './manage'
 
@@ -76,7 +76,7 @@ function Header({route}:{route:string}) {
   const menuLink='flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-bold hover:bg-[#edf4ff] hover:text-brand'
   return <header className="sticky top-0 z-30 border-b border-line bg-white">
     <div className="mx-auto flex min-h-[66px] max-w-[1312px] items-center gap-4 px-4 sm:px-6 lg:gap-8 2xl:px-4">
-      <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="国高科研用户社区首页"><span className="grid size-9 place-items-center rounded-[10px] bg-brand text-white"><Icon name="logo" size={23}/></span><span><strong className="block whitespace-nowrap text-[15px] leading-5 font-extrabold">国高<span className="mx-0.5 text-brand">·</span>科研用户社区</strong><span className="hidden font-mono text-xs leading-4 font-bold tracking-[.11em] text-muted min-[360px]:block">GUOGAO COMMUNITY</span></span></Link>
+      <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="国高科研用户社区首页"><BrandLogo size={36}/><span><strong className="block whitespace-nowrap text-[15px] leading-5 font-extrabold">国高<span className="mx-0.5 text-brand">·</span>科研用户社区</strong><span className="hidden font-mono text-xs leading-4 font-bold tracking-[.11em] text-muted min-[360px]:block">GUOGAO COMMUNITY</span></span></Link>
       <nav aria-label="主导航" className="hidden min-h-[66px] items-stretch gap-5 lg:flex xl:gap-7">{nav.map(([label,href])=><Link key={href} href={href} aria-current={active===href?'page':undefined} className={`inline-flex items-center border-b-2 pt-[2px] text-sm font-bold whitespace-nowrap ${active===href?'border-brand text-brand':'border-transparent text-muted hover:text-brand'}`}>{label}</Link>)}</nav>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
         <form onSubmit={search} className="hidden h-10 w-37 items-center gap-2 rounded-lg border border-line bg-canvas px-2.5 text-muted md:flex xl:w-43"><Icon name="search" size={16}/><input aria-label="全站搜索" value={q} onChange={e=>setQ(e.target.value)} placeholder="搜索社区内容" className="w-full min-w-0 text-sm outline-none"/></form>

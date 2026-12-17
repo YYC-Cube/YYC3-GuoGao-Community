@@ -4,11 +4,12 @@ out/
 dist/
 build/
 .cache/
+.DS_Store
 .env*
 next-env.d.ts
 *.tsbuildinfo
 *-debug.log*
-logs/
+/logs/
 *.log
 .claude-replay.*
 .figma/runtime/
@@ -21,3 +22,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Vitest coverage output
+coverage/

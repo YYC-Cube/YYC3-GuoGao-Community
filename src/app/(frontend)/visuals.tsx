@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 const paths:Record<string,ReactNode>={
-  logo:<><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10M7.5 4.5l9 5V15l-4.5 2.5M7.5 9.5V15l4.5 2.5"/></>,
   spark:<><path d="M12 2.5 13.9 9l6.6 3-6.6 2-1.9 7-2.4-7L3 12l6.6-3zM19 3v5m-2.5-2.5h5"/></>,
   book:<><path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zM14 7a3 3 0 0 1 3-3h3v14h-3a3 3 0 0 0-3 3M7 8h4m-4 4h4"/></>,
   chart:<><path d="M4 4v16h16M8 15v-4m5 4V6m5 9v-6"/></>,
@@ -29,6 +28,12 @@ const paths:Record<string,ReactNode>={
   x:<path d="m6 6 12 12M18 6 6 18"/>,
   trend:<path d="m3 17 6-6 4 4 7-8m-5 0h5v5"/>,
   file:<><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></>,
+}
+
+export const brandLogoSrc='/yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png'
+
+export function BrandLogo({size=36,className=''}:{size?:number;className?:string}) {
+  return <img src={brandLogoSrc} alt="" width={size} height={size} decoding="async" className={`shrink-0 object-contain ${className}`}/>
 }
 
 export function Icon({name,size=18}:{name:string,size?:number}) {

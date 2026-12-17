@@ -1,0 +1,52 @@
+# YYC³ 项目 CI（基于模板包 template-ci.yml，按本批次差异调整：
+#   - verify job 无覆盖率门禁，直接跑 Vitest
+#   - 无 Playwright，删除 browser-test job
+#   - 无 build:lib，删除 Library build 步骤
+# package.json 必须含 "packageManager": "pnpm@10.27.0"
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Type check · Unit tests · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+
+      - name: Unit tests (Vitest)
+        run: pnpm run test
+
+      - name: Production build
+        run: pnpm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: .next
+          retention-days: 7
+          if-no-files-found: ignore
