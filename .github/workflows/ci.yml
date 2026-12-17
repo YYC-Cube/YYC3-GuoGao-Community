@@ -31,11 +31,11 @@ jobs:
       NEXT_TELEMETRY_DISABLED: 1
       HAS_FIGMA_EID: ${{ secrets.FIGMA_EID != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26.15.1
           cache: pnpm
@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload coverage summary
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-summary
           path: coverage/coverage-summary.json
@@ -69,7 +69,7 @@ jobs:
 
       - name: Upload build artifact
         if: env.HAS_FIGMA_EID == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: next-build
           path: .next
