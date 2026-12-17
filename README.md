@@ -36,6 +36,8 @@
 
 ## 快速开始
 
+环境要求：Node.js ≥ 26.15.1（LTS Lithium）、pnpm 10（可用 `.mise.toml` 自动对齐版本）。
+
 ```bash
 pnpm install
 pnpm run dev
@@ -113,6 +115,8 @@ GuoGao Research User Community — a research-user feedback community platform b
 - **Figma integration**: `@payloadcms/figma` image loader (`figma-image-loader.ts`) and site settings (`make-site-settings.ts`)
 
 ## Quick Start
+
+Requirements: Node.js ≥ 26.15.1 (LTS Lithium) and pnpm 10 (`.mise.toml` pins both).
 
 ```bash
 pnpm install

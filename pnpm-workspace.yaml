@@ -17,3 +17,16 @@ supportedArchitectures:
 # stops matching once monaco-editor moves off 0.55.1: then drop it if the new release pins dompurify >=3.5.0, or re-point it.
 overrides:
   'monaco-editor@0.55.1>dompurify': 3.5.0
+  # Security fixes (2026-12-18) for transitive dependencies of @payloadcms/figma 1.0.0-beta.6:
+  # - tar <8.0.0: symlink/PAX extraction bypass, memory exhaustion & DoS advisories (23 alerts)
+  # - glob <13.0.7 / <=14.0.5: AbortSignal bypass & ignore-pattern bypass (GHSA-3g3m-2fjr-6pw4, GHSA-c6wh-w8c3-cv3g)
+  # - minimatch <11.0.8: ReDoS via globparts amplification & escape() overmatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4)
+  # - cross-spawn <7.1.1: Windows argument/command injection (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f)
+  # Compatibility: tar.x(), glob.sync(), minimatch()/Minimatch and cross-spawn spawn() were exercised
+  # against the app/library call sites. tar 8 moves to an async Promise API and requires an explicit fs
+  # option; @payloadcms/figma's CLI-only template download (dist/utils/download-template.js) still uses
+  # the old streaming x() signature, which is unused by the app runtime and Next.js build.
+  tar: 8.1.9
+  glob: 15.0.7
+  minimatch: 11.0.16
+  cross-spawn: 7.1.2

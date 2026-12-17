@@ -10,4 +10,9 @@ describe("project baseline", () => {
     const pkg = JSON.parse(readFileSync("package.json", "utf8"))
     expect(pkg.name).toMatch(/^yyc3-[a-z0-9-]+$/)
   })
+  it("pins the Node toolchain to the latest stable LTS release", () => {
+    const pkg = JSON.parse(readFileSync("package.json", "utf8"))
+    expect(pkg.engines.node).toBe(">=26.15.1")
+    expect(readFileSync(".mise.toml", "utf8")).toContain('node = "26.15.1"')
+  })
 })

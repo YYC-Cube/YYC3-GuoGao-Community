@@ -1,8 +1,10 @@
-# YYC³ 项目 CI（基于模板包 template-ci.yml，按本批次差异调整：
-#   - verify job 无覆盖率门禁，直接跑 Vitest
-#   - 无 Playwright，删除 browser-test job
-#   - 无 build:lib，删除 Library build 步骤
-# package.json 必须含 "packageManager": "pnpm@10.27.0"
+# YYC³ 项目 CI — Node 26.15.1 LTS · pnpm 10
+# - 质量门禁：依赖安全审计、TypeScript 类型检查、Vitest 覆盖率阈值
+# - 覆盖率命令已内置 vitest.config.ts 的 statements/branches/functions/lines 阈值
+# - GitHub Actions 不注入 Figma Cloud 平台环境（FIGMA_EID 等），因此生产构建仅在仓库配置了
+#   可选 Secret `FIGMA_EID` 时执行；无平台环境时构建由 Make 生命周期 `figma make deploy` 验证，
+#   普通 fork/PR 仍可完成全部静态检查、测试与安全门禁。
+# - package.json 必须含 "packageManager": "pnpm@10.27.0"；Node 版本与 .mise.toml 保持一致。
 
 name: CI
 
@@ -13,14 +15,21 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
-    name: Type check · Unit tests · Build
+    name: Security audit · Type check · Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      HAS_FIGMA_EID: ${{ secrets.FIGMA_EID != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,22 +37,38 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26.15.1
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Security audit (high and critical)
+        run: pnpm audit --audit-level=high
+
       - name: Type check
         run: pnpm exec tsc --noEmit
 
-      - name: Unit tests (Vitest)
-        run: pnpm run test
+      - name: Unit tests with coverage thresholds
+        run: pnpm run test:coverage
 
-      - name: Production build
+      - name: Upload coverage summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Production build (requires Figma Cloud env)
+        if: env.HAS_FIGMA_EID == 'true'
+        env:
+          FIGMA_EID: ${{ secrets.FIGMA_EID }}
         run: pnpm run build
 
       - name: Upload build artifact
+        if: env.HAS_FIGMA_EID == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: next-build

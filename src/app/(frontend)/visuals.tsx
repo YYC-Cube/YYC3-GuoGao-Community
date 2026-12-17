@@ -31,9 +31,10 @@ const paths:Record<string,ReactNode>={
 }
 
 export const brandLogoSrc='/yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png'
+export const brandLogoSrcSet='/yyc3-logo-cloud/android/mipmap-mdpi/ic_launcher.png 1x, /yyc3-logo-cloud/android/mipmap-xhdpi/ic_launcher.png 2x, /yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png 3x'
 
-export function BrandLogo({size=36,className=''}:{size?:number;className?:string}) {
-  return <img src={brandLogoSrc} alt="" width={size} height={size} decoding="async" className={`shrink-0 object-contain ${className}`}/>
+export function BrandLogo({size=36,className='',alt=''}:{size?:number;className?:string;alt?:string}) {
+  return <img src={brandLogoSrc} srcSet={brandLogoSrcSet} alt={alt} width={size} height={size} decoding="async" draggable={false} className={`shrink-0 object-contain ${className}`}/>
 }
 
 export function Icon({name,size=18}:{name:string,size?:number}) {
