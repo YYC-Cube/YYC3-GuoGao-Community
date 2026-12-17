@@ -1,0 +1,10 @@
+{
+  "description": "A research community for scholars and product users to exchange knowledge, join product tests, and track feedback as it drives product improvements.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
