@@ -53,6 +53,8 @@ jobs:
 
       - name: Unit tests with coverage thresholds
         run: pnpm run test:coverage
+      - name: Coverage badge check
+        run: node scripts/update-coverage-badge.mjs --check
 
       - name: Upload coverage summary
         if: always()
