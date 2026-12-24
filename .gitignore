@@ -25,3 +25,6 @@ next-env.d.ts
 
 # Vitest coverage output
 coverage/
+
+# 本地工具状态（Mimosa 扫描器等）
+.mimosa/
