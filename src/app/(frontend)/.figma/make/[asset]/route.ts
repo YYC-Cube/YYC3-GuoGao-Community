@@ -14,7 +14,7 @@ export async function GET(
     switch (asset) {
       case 'favicon.png':
         contents = await readFile(
-          path.join(process.cwd(), '.figma', 'make', 'favicon.png'),
+          path.join(process.cwd(), 'public', 'yyc3-icons', 'web', 'favicon-32.png'),
         )
         break
       case 'social-image.png':

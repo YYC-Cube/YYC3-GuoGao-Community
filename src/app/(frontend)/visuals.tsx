@@ -30,8 +30,8 @@ const paths:Record<string,ReactNode>={
   file:<><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></>,
 }
 
-export const brandLogoSrc='/yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png'
-export const brandLogoSrcSet='/yyc3-logo-cloud/android/mipmap-mdpi/ic_launcher.png 1x, /yyc3-logo-cloud/android/mipmap-xhdpi/ic_launcher.png 2x, /yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png 3x'
+export const brandLogoSrc='/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png'
+export const brandLogoSrcSet='/yyc3-icons/android/mipmap-mdpi/ic_launcher.png 1x, /yyc3-icons/android/mipmap-xhdpi/ic_launcher.png 2x, /yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png 3x'
 
 export function BrandLogo({size=36,className='',alt=''}:{size?:number;className?:string;alt?:string}) {
   return <img src={brandLogoSrc} srcSet={brandLogoSrcSet} alt={alt} width={size} height={size} decoding="async" draggable={false} className={`shrink-0 object-contain ${className}`}/>

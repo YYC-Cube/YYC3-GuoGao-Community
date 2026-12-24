@@ -83,7 +83,7 @@ docs/
 | 日常编码 | 标规 [开发标准](YYC3-团队通用-标规文档/README.md) → 标规 [命名规范](YYC3-团队通用-标规文档/README.md) → 指南 [编码规范](./YYC3-团队通用-开发指南/YYC3-开发者-编码规范.md) → 指南 [测试策略](./YYC3-团队通用-开发指南/YYC3-开发者-测试策略.md) |
 | 文档编写 / 评审 | 标规 [标头标尾](YYC3-团队通用-标规文档/README.md) → 标规 [文档闭环](YYC3-团队通用-标规文档/README.md) → 验收 [第 12 阶段](./YYC3-项目闭环-验收系统/YYC3-文档体系-闭环审核.md) |
 | 发版前集中验收 | 验收 [全局统一验收标准](./YYC3-项目闭环-验收系统/YYC3-全局统一-验收标准.md) → [闭环提示](./YYC3-项目闭环-验收系统/YYC3-全局验收-闭环提示.md) → 第 1 / 3 / 4 / 5 / 6 / 8 阶段 → [上线部署-稳定运维](./YYC3-项目闭环-验收系统/YYC3-上线部署-稳定运维.md) |
-| 多端 / Logo 资产交付 | 标规 [多端适配](YYC3-团队通用-标规文档/README.md) → 指南 [多端适配](./YYC3-团队通用-开发指南/YYC3-开发者-多端适配.md) → 标规附属 [yanyu-cloud-logo.md](YYC3-团队通用-标规文档/README.md) → 仓库 `public/yyc3-logo-cloud/` |
+| 多端 / Logo 资产交付 | 标规 [多端适配](YYC3-团队通用-标规文档/README.md) → 指南 [多端适配](./YYC3-团队通用-开发指南/YYC3-开发者-多端适配.md) → 标规附属 [yanyu-cloud-logo.md](YYC3-团队通用-标规文档/README.md) → 仓库 `public/yyc3-icons/` |
 
 ## 四、本仓库文档变更约定
 
@@ -132,6 +132,15 @@ grep -rnoE '\]\(\.{1,2}/[^)#]+' docs --include='*.md' | grep -v '{{' || true
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
 | v1.0.0 | 2026-12-18 | 新建文档架构总索引：明确标规 / 开发指南 / 闭环验收三层单向体系、阅读路径、维护约定与合规自检 | YYC³ Team |
+
+
+<!-- yyc3:dev-docs-index -->
+## 开发者文档（统一入口）
+
+- [开发者文档目录索引](./yyc3-guogao-community/README.md)
+- [架构说明](./yyc3-guogao-community/yyc3-guogao-community-架构说明.md)
+- [快速开始与构建测试](./yyc3-guogao-community/yyc3-guogao-community-快速开始-构建测试.md)
+- [发布运维与 FAQ](./yyc3-guogao-community/yyc3-guogao-community-发布运维-FAQ.md)
 
 ---
 
