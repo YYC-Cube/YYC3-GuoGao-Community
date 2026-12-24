@@ -4,7 +4,9 @@ import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-setting
 describe('makeSiteSettings', () => {
   it('loads the exported site settings JSON', () => {
     expect(makeSiteSettings).toBeTypeOf('object')
-    expect(makeSiteSettings.description).toContain('research community')
+    expect(makeSiteSettings.title).toBe('国高 · 科研用户社区')
+    expect(makeSiteSettings.description).toContain('科研用户')
+    expect(makeSiteSettings.language).toBe('zh-CN')
     expect(makeSiteSettings.robots).toEqual({ index: false })
   })
 })

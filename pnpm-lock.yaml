@@ -36,6 +36,9 @@ importers:
       '@payloadcms/ui':
         specifier: 4.0.0-beta.12
         version: 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.55.1)(payload@4.0.0-beta.12(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3)
+      '@yyc3/i18n-core':
+        specifier: 3.6.1
+        version: 3.6.1
       graphql:
         specifier: ^16.8.1
         version: 16.15.0
@@ -1401,6 +1404,15 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@yyc3/i18n-core@3.6.1':
+    resolution: {integrity: sha512-rywlXBlqmzrmNO7uVe8YFEIRIxjeFLi+wuvgI3RfbO/yqhYZ129VfSDo+Hchz5F5AZAY7qIMDJnKEwaZz6xvrw==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      lit: ^3.0.0
+    peerDependenciesMeta:
+      lit:
+        optional: true
 
   abort-controller@3.0.0:
     resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
@@ -4359,6 +4371,8 @@ snapshots:
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15)
 
   '@vitest/spy@5.1.2': {}
+
+  '@yyc3/i18n-core@3.6.1': {}
 
   abort-controller@3.0.0:
     dependencies:

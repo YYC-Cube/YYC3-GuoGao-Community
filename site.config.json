@@ -1,10 +1,15 @@
 {
-  "description": "A research community for scholars and product users to exchange knowledge, join product tests, and track feedback as it drives product improvements.",
+  "description": "面向科研用户的产品共创社区，交流知识、参与内测并追踪产品反馈。",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "国高 · 科研用户社区",
+  "language": "zh-CN",
+  "icons": {
+    "icon": "/yyc3-icons/favicon/favicon.ico"
   }
 }
