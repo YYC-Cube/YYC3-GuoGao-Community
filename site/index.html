@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>国高 · 科研用户社区 · guogao.yyc3.fun | YYC³</title>
+  <meta name="description" content="国高 · 科研用户社区——让每一份反馈，推动产品进步。交流科研实践，参与产品内测，与我们一起把科研工具做得更好。">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ═══ 设计令牌 · 暗色优先 ═══ */
+    :root {
+      --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a2e;
+      --surface: rgba(255,255,255,.03); --surface-hover: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.08); --border-hover: rgba(255,255,255,.15);
+      --text: #f1f1f6; --text2: rgba(255,255,255,.65); --text3: rgba(255,255,255,.35);
+      --accent-v: #8b5cf6; --accent-c: #06b6d4; --accent-e: #22c55e;
+      --accent-r: #ef4444; --accent-o: #f59e0b; --accent-p: #ec4899;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+      --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --radius-xl: 24px; --radius-full: 9999px;
+      --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-lg: 18px;
+      --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 30px;
+      --fs-display: clamp(34px, 5vw, 58px); --fs-section: clamp(24px, 3vw, 34px);
+      --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.20); --shadow-sm: 0 1px 3px rgba(0,0,0,.25);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.28); --shadow-lg: 0 10px 15px rgba(0,0,0,.32);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,.36);
+      --icon-xs: 14px; --icon-sm: 16px; --icon-md: 18px; --icon-lg: 24px; --icon-xl: 32px;
+      --icon-btn: 34px; --icon-tap: 44px;
+      --sidebar-w: 280px;
+      --logo-fg: #ffffff;
+      --on-accent: #0a0a0f;
+      --overlay: rgba(0,0,0,.55);
+      --ease: cubic-bezier(.4, 0, .2, 1);
+    }
+    .light {
+      --bg: #f5f5f0; --bg2: #e8e8e3; --bg3: #ddd;
+      --surface: rgba(0,0,0,.02); --surface-hover: rgba(0,0,0,.05);
+      --border: rgba(0,0,0,.08); --border-hover: rgba(0,0,0,.15);
+      --text: #1a1a2e; --text2: rgba(0,0,0,.55); --text3: rgba(0,0,0,.3);
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.05); --shadow-sm: 0 1px 3px rgba(0,0,0,.07);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.08); --shadow-lg: 0 10px 15px rgba(0,0,0,.10);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,.12);
+      --overlay: rgba(0,0,0,.35);
+    }
+
+    /* ═══ 基础 ═══ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: var(--fs-base); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    ::selection { background: color-mix(in srgb, var(--accent-v) 30%, transparent); }
+    * { scrollbar-width: thin; scrollbar-color: var(--border-hover) transparent; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: var(--radius-full); }
+    :focus-visible { outline: 2px solid var(--accent-c); outline-offset: 3px; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-160%);
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+      background: var(--bg3); color: var(--text); border: 1px solid var(--border-hover);
+      text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-semibold);
+      transition: transform .2s var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .icon { width: var(--icon-md); height: var(--icon-md); flex: 0 0 auto; display: block; }
+
+    /* ═══ 三段式骨架 ═══ */
+    .app { display: flex; min-height: 100dvh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 40; width: var(--sidebar-w);
+      display: flex; flex-direction: column; gap: var(--space-5);
+      padding: var(--space-5) var(--space-4); background: var(--bg2);
+      border-right: 1px solid var(--border);
+      transition: transform .3s var(--ease);
+    }
+    .main {
+      flex: 1; min-width: 0; margin-left: var(--sidebar-w); display: flex; flex-direction: column;
+    }
+    @media (min-width: 769px) {
+      .app.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+      .app.sidebar-collapsed .main { margin-left: 0; }
+    }
+    .sidebar-overlay {
+      position: fixed; inset: 0; z-index: 35; background: var(--overlay);
+      opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+    }
+
+    /* ═══ 侧边栏 ═══ */
+    .brand {
+      display: flex; align-items: center; gap: var(--space-3);
+      min-height: var(--icon-tap); text-decoration: none; border-radius: var(--radius-sm);
+    }
+    .logo-mark {
+      width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center;
+      border-radius: var(--radius-sm); color: var(--logo-fg);
+      background: linear-gradient(135deg, var(--accent-v), var(--accent-c));
+      font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-bold);
+      line-height: 1;
+    }
+    .brand-copy { display: flex; flex-direction: column; min-width: 0; }
+    .brand-copy strong { font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.35; }
+    .brand-sub {
+      font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em;
+      color: var(--text2); line-height: 1.5;
+    }
+    .search { display: flex; flex-direction: column; gap: var(--space-2); }
+    .search-box {
+      display: flex; align-items: center; gap: var(--space-2);
+      min-height: 40px; padding: 0 var(--space-3);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+      transition: border-color .2s var(--ease), background-color .2s var(--ease);
+    }
+    .search-box:focus-within { border-color: var(--accent-c); background: var(--surface-hover); }
+    .search-box .icon { width: var(--icon-sm); height: var(--icon-sm); color: var(--text2); }
+    .search-box input {
+      width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
+      font-size: var(--fs-sm); padding: var(--space-2) 0;
+    }
+    .search-box input::placeholder { color: var(--text2); }
+    .search-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+      font-size: var(--fs-xs); color: var(--text2); padding: 0 var(--space-1);
+    }
+    .search-clear {
+      border: 0; background: transparent; color: var(--accent-c); padding: var(--space-1) 0;
+      font-size: var(--fs-xs); text-decoration: underline; min-height: 28px;
+    }
+    .nav { display: flex; flex-direction: column; gap: var(--space-1); }
+    .nav-link {
+      display: flex; align-items: center; gap: var(--space-3);
+      min-height: var(--icon-tap); padding: 0 var(--space-3);
+      border-radius: var(--radius-sm); text-decoration: none;
+      color: var(--text2); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+    .nav-link:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-link.active { background: var(--surface-hover); color: var(--text); }
+    .nav-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); width: 20px; }
+    .nav-link.active .nav-num { color: var(--accent-c); }
+    .nav-text { flex: 1; }
+    .nav-mark {
+      width: 6px; height: 6px; border-radius: 50%; background: transparent;
+      transition: background-color .2s var(--ease);
+    }
+    .nav-link.active .nav-mark { background: var(--accent-v); }
+    .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+    .sidebar-note { margin: 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--text2); }
+    .sidebar-meta { margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+
+    /* ═══ 顶栏 ═══ */
+    .topbar {
+      position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-3);
+      min-height: 64px; padding: var(--space-3) var(--space-6);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-btn, .lang-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-width: var(--icon-tap); min-height: var(--icon-tap); padding: 0 var(--space-2);
+      border: 1px solid transparent; border-radius: var(--radius-sm);
+      background: transparent; color: var(--text2);
+      transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .icon-btn:hover, .lang-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .lang-btn { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: .04em; min-width: 52px; }
+    .lang-btn .icon { width: var(--icon-sm); height: var(--icon-sm); }
+    .icon-sun { display: none; }
+    .light .icon-sun { display: block; }
+    .light .icon-moon { display: none; }
+    .topbar-title { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+    .topbar-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); letter-spacing: .06em; line-height: 1.4; }
+    .topbar-current { font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-tools { display: flex; align-items: center; gap: var(--space-1); }
+    .clock {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: 0 var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs);
+      color: var(--text2); font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-e); flex: 0 0 auto; }
+
+    /* ═══ 内容区 ═══ */
+    .content { width: 100%; max-width: 1400px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-12); }
+    .section { scroll-margin-top: 88px; }
+    .section + .section {
+      margin-top: var(--space-12); padding-top: var(--space-10); border-top: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: var(--space-2); margin: 0;
+      font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.5;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--text2);
+    }
+    .eyebrow .sep { color: var(--text2); }
+    .eyebrow-line { width: 24px; height: 1px; background: var(--accent-v); display: inline-block; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1, h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); }
+    h2 { margin: var(--space-2) 0 0; font-size: var(--fs-section); line-height: 1.15; letter-spacing: -.02em; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+    .section-desc { margin: 0; max-width: 52ch; color: var(--text2); font-size: var(--fs-base); line-height: 1.7; }
+    .section-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin: var(--space-6) 0 var(--space-4); }
+    .demo-tag {
+      display: inline-flex; align-items: center; padding: 2px var(--space-3);
+      border: 1px dashed var(--border-hover); border-radius: var(--radius-full);
+      font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); white-space: nowrap;
+    }
+
+    /* ═══ Hero ═══ */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+      align-items: center; gap: var(--space-10); padding: var(--space-6) 0 var(--space-10);
+      container-type: inline-size;
+    }
+    .hero-copy h1 { margin: var(--space-4) 0; font-size: var(--fs-display); line-height: 1.08; letter-spacing: -.025em; }
+    .accent-dot { color: var(--accent-v); margin: 0 2px; }
+    .hero-tagline { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); line-height: 1.4; color: var(--text); letter-spacing: -.01em; }
+    .hero-lead { margin: var(--space-3) 0 0; max-width: 54ch; color: var(--text2); font-size: var(--fs-lg); line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: var(--icon-tap); padding: 0 var(--space-5); border-radius: var(--radius-sm);
+      border: 1px solid transparent; text-decoration: none; font-size: var(--fs-sm);
+      font-weight: var(--fw-semibold); line-height: 1.2;
+      transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    }
+    .btn .icon { width: var(--icon-sm); height: var(--icon-sm); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--accent-v); border-color: var(--accent-v); color: var(--on-accent); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent-v) 86%, var(--text)); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .hero-note { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-6) 0 0; font-size: var(--fs-xs); color: var(--text2); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-e); flex: 0 0 auto; }
+    .hero-art { position: relative; display: grid; place-items: center; }
+    .hero-art::before {
+      content: ''; position: absolute; inset: 8%; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent-v) 12%, transparent), transparent 66%);
+      pointer-events: none;
+    }
+    .hero-art svg { position: relative; width: 100%; height: auto; display: block; }
+    @container (max-width: 880px) { .hero-art { display: none; } }
+    .art-ring { fill: none; stroke: var(--border-hover); }
+    .art-orbit { fill: none; stroke: var(--border); stroke-dasharray: 3 8; }
+    .art-core { fill: var(--surface); stroke: var(--border-hover); }
+    .art-node-disc { fill: var(--bg2); stroke: var(--border-hover); }
+    .art-node-dot { fill: var(--accent-c); }
+    .art-node-dot-v { fill: var(--accent-v); }
+    .art-label { fill: var(--text); font-family: var(--font); font-size: 18px; font-weight: 600; }
+    .art-core-title { fill: var(--text); font-family: var(--font-display); font-size: 30px; font-weight: 600; }
+    .art-core-sub { fill: var(--text2); font-family: var(--font-mono); font-size: 15px; letter-spacing: .12em; }
+    .art-line { stroke: var(--border-hover); stroke-dasharray: 2 6; }
+
+    /* ═══ 结构统计条 ═══ */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: var(--space-4); padding: var(--space-5) 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .stat-item { padding: 0 var(--space-5); border-left: 1px solid var(--border); }
+    .stat-item:first-child { border-left: 0; padding-left: 0; }
+    .stat-num { display: block; font-family: var(--font-display); font-size: var(--fs-3xl); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .stat-label { display: block; margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--text2); }
+
+    /* ═══ 筛选 Chips ═══ */
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .chip {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: 38px; padding: 0 var(--space-4);
+      border: 1px solid var(--border); border-radius: var(--radius-full);
+      background: transparent; color: var(--text2); font-size: var(--fs-sm); line-height: 1;
+      transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    }
+    .chip:hover { background: var(--surface-hover); color: var(--text); }
+    .chip[aria-pressed="true"] {
+      color: var(--text); border-color: var(--cat-color, var(--accent-c));
+      background: color-mix(in srgb, var(--cat-color, var(--accent-c)) 14%, transparent);
+    }
+    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cat-color, var(--text3)); flex: 0 0 auto; }
+    .chip-count { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+    .empty-state {
+      margin: var(--space-4) 0 0; padding: var(--space-8) var(--space-5);
+      border: 1px dashed var(--border-hover); border-radius: var(--radius-md);
+      text-align: center; color: var(--text2); font-size: var(--fs-sm);
+    }
+
+    /* ═══ 社区广场 ═══ */
+    .post-list { border-top: 1px solid var(--border); }
+    .post-card {
+      display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-5);
+      padding: var(--space-5) 0; border-bottom: 1px solid var(--border);
+      transition: background-color .2s var(--ease);
+    }
+    .post-card:hover { background: var(--surface); }
+    .post-aside { display: flex; flex-direction: column; gap: var(--space-2); }
+    .avatar {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid var(--border-hover);
+      background: color-mix(in srgb, var(--accent-v) 16%, transparent);
+      font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text);
+    }
+    .post-author { font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.4; }
+    .post-identity, .post-date { font-size: var(--fs-xs); color: var(--text2); line-height: 1.5; }
+    .post-date { font-family: var(--font-mono); color: var(--text2); }
+    .post-main { min-width: 0; }
+    .post-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--space-2);
+      border-radius: var(--radius-xs); border: 1px solid var(--border);
+      font-size: var(--fs-xs); color: var(--text2); line-height: 1.5; white-space: nowrap;
+    }
+    .tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--cat-color, var(--text3)); display: block; }
+    .post-circle { font-size: var(--fs-xs); color: var(--text2); }
+    .post-title-btn {
+      display: block; width: 100%; padding: 0; border: 0; background: transparent;
+      text-align: left; font-family: var(--font-display); font-size: var(--fs-xl);
+      font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: -.01em; color: var(--text);
+      transition: color .2s var(--ease);
+    }
+    .post-title-btn:hover { color: var(--accent-c); }
+    .post-excerpt { margin: var(--space-2) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.75; }
+    .post-foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); font-size: var(--fs-xs); color: var(--text2); }
+    .link-btn {
+      display: inline-flex; align-items: center; gap: var(--space-1); padding: 0;
+      border: 0; background: transparent; color: var(--accent-c); font-size: var(--fs-xs);
+      font-weight: var(--fw-medium); min-height: 28px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .link-btn .icon { width: var(--icon-xs); height: var(--icon-xs); }
+
+    /* ═══ 产品圈子 ═══ */
+    .circle-list { border-top: 1px solid var(--border); }
+    .circle-row {
+      display: grid; grid-template-columns: 40px 44px minmax(0, 1fr) 28px; align-items: center;
+      gap: var(--space-4); width: 100%; padding: var(--space-5) 0;
+      border: 0; border-bottom: 1px solid var(--border); background: transparent;
+      text-align: left; color: inherit; transition: background-color .2s var(--ease), transform .2s var(--ease);
+    }
+    .circle-row:hover { background: var(--surface); transform: translateX(2px); }
+    .circle-index { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+    .circle-icon {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--accent-c);
+    }
+    .circle-info { min-width: 0; }
+    .circle-title { display: block; margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-semibold); line-height: 1.35; letter-spacing: -.01em; }
+    .circle-desc { display: block; margin: var(--space-1) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.65; }
+    .circle-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+    .circle-tag { font-size: var(--fs-xs); color: var(--text2); }
+    .circle-row .arrow { color: var(--text2); transition: color .2s var(--ease), transform .2s var(--ease); }
+    .circle-row:hover .arrow { color: var(--accent-c); transform: translateX(2px); }
+
+    /* ═══ 产品内测 ═══ */
+    .test-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .85fr); gap: var(--space-6); align-items: start; }
+    .test-spot, .test-list {
+      border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
+    }
+    .test-spot { padding: var(--space-6); }
+    .test-spot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-full);
+      background: var(--bg2); font-size: var(--fs-xs); font-weight: var(--fw-medium); line-height: 1.5; white-space: nowrap;
+    }
+    .status-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--st-color, var(--text2)); display: block; }
+    .test-spot h3 { margin: var(--space-4) 0 0; font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: -.015em; }
+    .test-spot p { margin: var(--space-3) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.75; }
+    .meta-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-5) 0 0; }
+    .meta-item { padding-top: var(--space-3); border-top: 1px solid var(--border); }
+    .meta-item dt { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); letter-spacing: .04em; }
+    .meta-item dd { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--text); line-height: 1.6; }
+    .test-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+    .test-list { overflow: hidden; }
+    .test-row { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); }
+    .test-row:last-child { border-bottom: 0; }
+    .test-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .test-row h3 { margin: var(--space-2) 0 0; font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: 1.5; }
+    .test-row p { margin: var(--space-1) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.65; }
+
+    /* ═══ 反馈链路 ═══ */
+    .pipeline-wrap { margin-top: var(--space-6); }
+    .block-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -.015em; }
+    .block-desc { margin: var(--space-2) 0 0; color: var(--text2); font-size: var(--fs-sm); max-width: 62ch; }
+    .pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-5); }
+    .pipe-step {
+      padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .pipe-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+    .pipe-status { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+    .pipe-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--st-color, var(--text2)); flex: 0 0 auto; }
+    .pipe-step p { margin: var(--space-2) 0 0; color: var(--text2); font-size: var(--fs-xs); line-height: 1.65; }
+    .pipeline-note {
+      display: flex; align-items: flex-start; gap: var(--space-2); margin: var(--space-4) 0 0;
+      color: var(--text2); font-size: var(--fs-xs); line-height: 1.7;
+    }
+    .pipeline-note i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-r); margin-top: 5px; flex: 0 0 auto; }
+    .feedback-block { margin-top: var(--space-8); }
+    .feedback-block .section-bar { margin-top: var(--space-4); }
+    .feedback-list { border-top: 1px solid var(--border); }
+    .fb-row {
+      display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4);
+      width: 100%; padding: var(--space-4) 0; border: 0; border-bottom: 1px solid var(--border);
+      background: transparent; text-align: left; color: inherit; transition: background-color .2s var(--ease);
+    }
+    .fb-row:hover { background: var(--surface); }
+    .fb-main { display: block; min-width: 0; }
+    .fb-title { display: block; font-size: var(--fs-base); font-weight: var(--fw-medium); line-height: 1.5; }
+    .fb-sub { display: block; margin-top: var(--space-1); font-size: var(--fs-xs); color: var(--text2); }
+    .fb-row .arrow { color: var(--text2); }
+
+    /* ═══ 参与指南 ═══ */
+    .join-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: var(--space-8); align-items: start; margin-top: var(--space-6); }
+    .step-list { display: flex; flex-direction: column; }
+    .step-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+    .step-row:last-child { border-bottom: 1px solid var(--border); }
+    .step-num { font-family: var(--font-display); font-size: var(--fs-2xl); color: var(--text3); line-height: 1.2; letter-spacing: -.02em; }
+    .step-row h3 { margin: 0; font-size: var(--fs-base); font-weight: var(--fw-semibold); line-height: 1.5; }
+    .step-row p { margin: var(--space-1) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.75; }
+    .about-panel { padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .about-panel .eyebrow { margin-bottom: var(--space-3); }
+    .about-panel h3 { margin: 0; font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: -.015em; }
+    .about-panel p { margin: var(--space-3) 0 0; color: var(--text2); font-size: var(--fs-sm); line-height: 1.75; }
+    .about-stack { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+    .about-stack span { padding: 2px var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-xs); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+    .about-links { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+    .about-link {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+      min-height: var(--icon-tap); padding: 0 var(--space-1); text-decoration: none;
+      color: var(--accent-c); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+      transition: color .2s var(--ease);
+    }
+    .about-link:hover { text-decoration: underline; }
+    .about-link .icon { width: var(--icon-sm); height: var(--icon-sm); }
+
+    /* ═══ 页脚 ═══ */
+    .site-footer {
+      margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4);
+      color: var(--text2); font-size: var(--fs-sm); line-height: 1.8;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 2px; }
+    .footer-brand strong { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+    .footer-meta { text-align: right; }
+    .footer-meta a { color: var(--accent-c); text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 2px; }
+    .footer-meta a:hover { text-decoration: underline; }
+
+    /* ═══ 弹窗 ═══ */
+    .dialog {
+      width: min(660px, calc(100vw - 32px)); max-height: min(86dvh, 780px); padding: 0;
+      border: 1px solid var(--border-hover); border-radius: var(--radius-lg);
+      background: var(--bg2); color: var(--text); box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+    .dialog::backdrop { background: var(--overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .dialog[open] { animation: dialogIn .2s ease-out; }
+    @keyframes dialogIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-inner { padding: var(--space-6); overflow: auto; max-height: min(86dvh, 780px); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+    .dialog-head h2 { margin: var(--space-2) 0 0; font-size: var(--fs-2xl); line-height: 1.3; }
+    .dialog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--fs-xs); color: var(--text2); }
+    .dialog-body { margin-top: var(--space-5); color: var(--text); font-size: var(--fs-base); line-height: 1.85; white-space: pre-line; }
+    .dialog-note { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border); color: var(--text2); font-size: var(--fs-xs); line-height: 1.7; }
+    .field { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); }
+    .field label { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: var(--icon-tap); padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--text); font-size: var(--fs-sm);
+      transition: border-color .2s var(--ease), background-color .2s var(--ease);
+    }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent-c); outline-offset: 1px; border-color: var(--accent-c); }
+    .field textarea { min-height: 96px; resize: vertical; line-height: 1.65; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--text2); }
+    .field-hint { margin: 0; font-size: var(--fs-xs); color: var(--text2); line-height: 1.6; }
+    .form-error { margin: var(--space-3) 0 0; color: var(--accent-r); font-size: var(--fs-sm); min-height: 1.5em; }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-5); }
+
+    /* ═══ Toast ═══ */
+    .toast {
+      position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 80;
+      max-width: min(420px, calc(100vw - 40px)); padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--border-hover); border-radius: var(--radius-sm);
+      background: var(--bg3); color: var(--text); box-shadow: var(--shadow-lg);
+      font-size: var(--fs-sm); line-height: 1.5;
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity .2s var(--ease), transform .2s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ═══ 响应式 ═══ */
+    @media (max-width: 1024px) {
+      .hero { gap: var(--space-6); }
+      .test-grid, .join-grid { grid-template-columns: minmax(0, 1fr); }
+      .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); width: min(var(--sidebar-w), 86vw); box-shadow: var(--shadow-xl); }
+      .app.nav-open .sidebar { transform: translateX(0); }
+      .app.nav-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+      .main { margin-left: 0; }
+      .topbar { padding: var(--space-2) var(--space-4); }
+      .clock, .topbar-eyebrow { display: none; }
+      .content { padding: var(--space-5) var(--space-4) var(--space-10); }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-4); }
+      .section + .section { margin-top: var(--space-10); padding-top: var(--space-8); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
+      .stat-item { padding: 0 var(--space-4); }
+      .stat-item:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .stat-item:nth-child(-n+2) { padding-bottom: var(--space-4); border-bottom: 1px solid var(--border); }
+      .post-card { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+      .post-aside { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+      .post-date { margin-left: auto; }
+      .circle-row { grid-template-columns: 44px minmax(0, 1fr) 24px; gap: var(--space-3); }
+      .circle-index { display: none; }
+      .fb-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .fb-row .status-badge { grid-column: 1 / -1; justify-self: start; }
+      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-list { grid-template-columns: minmax(0, 1fr); }
+      .dialog { width: calc(100vw - 24px); }
+      .dialog-inner { padding: var(--space-5); }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 480px) {
+      #shareBtn { display: none; }
+      .topbar-tools { gap: 0; }
+      .pipeline { grid-template-columns: minmax(0, 1fr); }
+      .hero-actions .btn { width: 100%; }
+      .chip { min-height: var(--icon-tap); }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .nav-link, .btn, .icon-btn, .lang-btn, .circle-row, .fb-row, .about-link { min-height: var(--icon-tap); }
+      .chip { min-height: var(--icon-tap); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <script>
+    function initTheme() {
+      try {
+        if (localStorage.getItem('yyc3:theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    }
+    initTheme();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#overview" data-i18n="skip.link">跳到主要内容</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="社区导航" data-i18n-aria="a11y.sidebar">
+      <a class="brand" href="#overview" aria-label="国高 · 科研用户社区" data-i18n-aria="brand.aria">
+        <span class="logo-mark" aria-hidden="true">G</span>
+        <span class="brand-copy">
+          <strong data-i18n="brand.name">国高 · 科研用户社区</strong>
+          <span class="brand-sub">GUOGAO COMMUNITY</span>
+        </span>
+      </a>
+
+      <search class="search" role="search">
+        <label class="sr-only" for="navSearch" data-i18n="search.label">搜索讨论、圈子与内测</label>
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path></svg>
+          <input id="navSearch" type="search" autocomplete="off" placeholder="搜索讨论、圈子与内测" data-i18n-ph="search.placeholder">
+        </div>
+        <div class="search-summary" id="searchSummary" hidden></div>
+      </search>
+
+      <nav class="nav" aria-label="主导航" data-i18n-aria="nav.label">
+        <a class="nav-link active" href="#overview" data-nav="overview" aria-current="location"><span class="nav-num">01</span><span class="nav-text" data-i18n="nav.overview">总览</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#square" data-nav="square"><span class="nav-num">02</span><span class="nav-text" data-i18n="nav.square">社区广场</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#circles" data-nav="circles"><span class="nav-num">03</span><span class="nav-text" data-i18n="nav.circles">产品圈子</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#tests" data-nav="tests"><span class="nav-num">04</span><span class="nav-text" data-i18n="nav.tests">产品内测</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#feedback" data-nav="feedback"><span class="nav-num">05</span><span class="nav-text" data-i18n="nav.feedback">反馈链路</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#join" data-nav="join"><span class="nav-num">06</span><span class="nav-text" data-i18n="nav.join">参与指南</span><span class="nav-mark" aria-hidden="true"></span></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p class="sidebar-note" data-i18n="sidebar.note">交流科研实践，参与产品内测，把反馈接进产品迭代。</p>
+        <p class="sidebar-meta">YYC³ · guogao.yyc3.fun</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <div class="main" id="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="切换导航" data-i18n-aria="a11y.menu" aria-controls="sidebar" aria-expanded="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-eyebrow" data-i18n="topbar.eyebrow">科研用户社区</span>
+          <span class="topbar-current" id="pageTitle">总览</span>
+        </div>
+        <div class="topbar-tools">
+          <div class="clock" aria-label="当前时间" data-i18n-aria="a11y.clock"><span class="pulse-dot" aria-hidden="true"></span><time id="clock">--:--:--</time></div>
+          <button class="icon-btn" id="shareBtn" type="button" aria-label="分享页面" data-i18n-aria="a11y.share">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4m0 11.2-7.6-4.4"></path></svg>
+          </button>
+          <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言" data-i18n-aria="a11y.lang">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"></path></svg>
+            <span id="langLabel">EN</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" data-i18n-aria="a11y.theme">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5z"></path></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <section class="section hero" id="overview" data-od-id="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>YYC³ / GUOGAO COMMUNITY <span class="sep">/</span> <span data-i18n="hero.eyebrow">科研共创空间</span></p>
+            <h1 id="heroTitle"><span data-i18n="hero.title1">国高</span><span class="accent-dot" aria-hidden="true">·</span><span data-i18n="hero.title2">科研用户社区</span></h1>
+            <p class="hero-tagline" data-i18n="hero.tagline">让每一份反馈，推动产品进步。</p>
+            <p class="hero-lead" data-i18n="hero.lead">交流科研实践，参与产品内测，与我们一起把科研工具做得更好。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#square">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-.7L20 7l-4-4L4.7 15z"></path></svg>
+                <span data-i18n="hero.ctaPrimary">进入社区广场</span>
+              </a>
+              <a class="btn btn-ghost" href="#tests">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5.5 8a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 10V3M8 15h8"></path></svg>
+                <span data-i18n="hero.ctaSecondary">参与产品内测</span>
+              </a>
+            </div>
+            <p class="hero-note"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.note">由 YYC³ Team 构建的科研用户反馈社区</span></p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 560 520" role="presentation">
+              <circle class="art-ring" cx="280" cy="260" r="206" stroke-width="1"></circle>
+              <circle class="art-orbit" cx="280" cy="260" r="146" stroke-width="1"></circle>
+              <circle class="art-ring" cx="280" cy="260" r="88" stroke-width="1"></circle>
+              <path class="art-line" d="M280 54v34M466 300h-44M280 466v-34M94 300h44" stroke-width="1"></path>
+              <circle class="art-core" cx="280" cy="260" r="86" stroke-width="1"></circle>
+              <text class="art-core-title" x="280" y="256" text-anchor="middle" data-i18n="art.core">国高</text>
+              <text class="art-core-sub" x="280" y="278" text-anchor="middle">GUOGAO</text>
+              <g>
+                <circle class="art-node-disc" cx="280" cy="38" r="26" stroke-width="1"></circle>
+                <circle class="art-node-dot" cx="280" cy="38" r="4"></circle>
+                <text class="art-label" x="280" y="14" text-anchor="middle" data-i18n="art.ask">提问</text>
+              </g>
+              <g>
+                <circle class="art-node-disc" cx="490" cy="300" r="26" stroke-width="1"></circle>
+                <circle class="art-node-dot-v" cx="490" cy="300" r="4"></circle>
+                <text class="art-label" x="490" y="342" text-anchor="middle" data-i18n="art.beta">内测</text>
+              </g>
+              <g>
+                <circle class="art-node-disc" cx="280" cy="482" r="26" stroke-width="1"></circle>
+                <circle class="art-node-dot" cx="280" cy="482" r="4"></circle>
+                <text class="art-label" x="280" y="510" text-anchor="middle" data-i18n="art.feedback">反馈</text>
+              </g>
+              <g>
+                <circle class="art-node-disc" cx="70" cy="300" r="26" stroke-width="1"></circle>
+                <circle class="art-node-dot-v" cx="70" cy="300" r="4"></circle>
+                <text class="art-label" x="70" y="342" text-anchor="middle" data-i18n="art.iterate">迭代</text>
+              </g>
+              <path class="art-ring" d="M338 70a196 196 0 0 1 123 116" stroke-width="1" stroke-dasharray="0" opacity=".6"></path>
+              <path class="art-ring" d="M458 352a196 196 0 0 1-118 112" stroke-width="1" stroke-dasharray="0" opacity=".6"></path>
+              <path class="art-ring" d="M102 352a196 196 0 0 1-44-96" stroke-width="1" stroke-dasharray="0" opacity=".6"></path>
+              <path class="art-ring" d="M58 214a196 196 0 0 1 180-142" stroke-width="1" stroke-dasharray="0" opacity=".6"></path>
+            </svg>
+          </div>
+        </section>
+
+        <section class="stat-strip" id="statStrip" aria-label="社区结构" data-i18n-aria="stats.aria" data-od-id="structure"></section>
+
+        <section class="section" id="square" data-od-id="square" aria-labelledby="squareTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">01 / COMMUNITY SQUARE</p>
+              <h2 id="squareTitle" data-i18n="square.title">社区广场</h2>
+            </div>
+            <p class="section-desc" data-i18n="square.desc">把问题带回共同体：提问带上环境与复现步骤，分享写下可复用的做法，建议说明真实场景。</p>
+          </div>
+          <div class="section-bar">
+            <div class="chips" id="catChips" role="group" aria-label="按分类筛选帖子" data-i18n-aria="square.filterAria"></div>
+            <span class="demo-tag" data-i18n="common.demo">演示数据</span>
+          </div>
+          <div class="post-list" id="postList"></div>
+          <p class="empty-state" id="postEmpty" data-i18n="square.empty" hidden>没有找到匹配的讨论，试试更短的关键词或切换分类。</p>
+        </section>
+
+        <section class="section" id="circles" data-od-id="circles" aria-labelledby="circlesTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">02 / PRODUCT CIRCLES</p>
+              <h2 id="circlesTitle" data-i18n="circles.title">产品圈子</h2>
+            </div>
+            <p class="section-desc" data-i18n="circles.desc">按研究场景组织话题，只关注与你当前工作相关的讨论。</p>
+          </div>
+          <div class="section-bar">
+            <span class="demo-tag" data-i18n="common.demo">演示数据</span>
+          </div>
+          <div class="circle-list" id="circleList"></div>
+          <p class="empty-state" id="circleEmpty" data-i18n="circles.empty" hidden>没有找到匹配的圈子。</p>
+        </section>
+
+        <section class="section" id="tests" data-od-id="tests" aria-labelledby="testsTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">03 / BETA PROGRAMS</p>
+              <h2 id="testsTitle" data-i18n="tests.title">产品内测</h2>
+            </div>
+            <p class="section-desc" data-i18n="tests.desc">在真实科研场景里试用新功能：报名、体验、按结构化字段回传测试反馈。</p>
+          </div>
+          <div class="section-bar">
+            <span class="demo-tag" data-i18n="common.demo">演示数据</span>
+          </div>
+          <div class="test-grid" id="testGrid"></div>
+          <p class="empty-state" id="testEmpty" data-i18n="tests.empty" hidden>没有找到匹配的内测活动。</p>
+        </section>
+
+        <section class="section" id="feedback" data-od-id="feedback" aria-labelledby="feedbackTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">04 / FEEDBACK LOOP</p>
+              <h2 id="feedbackTitle" data-i18n="feedback.title">反馈链路</h2>
+            </div>
+            <p class="section-desc" data-i18n="feedback.desc">每一条反馈都有明确的状态：从进入反馈池到上线验证，过程可见、结果可回溯。</p>
+          </div>
+          <div class="pipeline-wrap">
+            <h3 class="block-title" data-i18n="feedback.pipelineTitle">一条反馈如何被处理</h3>
+            <p class="block-desc" data-i18n="feedback.pipelineDesc">产品问题、功能建议与测试反馈使用同一套状态语言，减少来回追问。</p>
+            <div class="pipeline" id="pipeline"></div>
+            <p class="pipeline-note"><i aria-hidden="true"></i><span data-i18n="feedback.declinedNote">如果暂不采纳，会说明原因并保留记录，方便后续重新评估。</span></p>
+          </div>
+          <div class="feedback-block">
+            <div class="section-bar">
+              <h3 class="block-title" data-i18n="feedback.listTitle">示例反馈</h3>
+              <div class="chips" id="statusChips" role="group" aria-label="按状态筛选反馈" data-i18n-aria="feedback.filterAria"></div>
+            </div>
+            <div class="feedback-list" id="feedbackList"></div>
+            <p class="empty-state" id="feedbackEmpty" data-i18n="feedback.empty" hidden>没有找到匹配的反馈。</p>
+          </div>
+        </section>
+
+        <section class="section" id="join" data-od-id="join" aria-labelledby="joinTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">05 / PARTICIPATE</p>
+              <h2 id="joinTitle" data-i18n="join.title">参与指南</h2>
+            </div>
+            <p class="section-desc" data-i18n="join.desc">从注册身份到参与内测，四步进入科研用户社区。</p>
+          </div>
+          <div class="join-grid">
+            <div class="step-list" id="stepList"></div>
+            <aside class="about-panel">
+              <p class="eyebrow">ABOUT / GUOGAO COMMUNITY</p>
+              <h3 data-i18n="join.aboutTitle">让每一份反馈，推动产品进步。</h3>
+              <p data-i18n="join.aboutDesc">国高 · 科研用户社区是面向高校教师、科研人员与硕博研究生的反馈社区：在社区广场交流实践，在产品圈子沉淀话题，在产品内测中体验新功能，并通过结构化反馈参与产品迭代。</p>
+              <div class="about-stack" aria-label="技术栈" data-i18n-aria="join.stackAria">
+                <span>Next.js 16</span><span>Payload CMS 4</span><span>React 19</span><span>TypeScript</span>
+              </div>
+              <p class="about-note" data-i18n="join.aboutNote">本页为 guogao.yyc3.fun 的静态门户；账号、发帖与反馈服务由社区应用提供。</p>
+              <div class="about-links">
+                <a class="about-link" href="https://github.com/YYC-Cube/YYC3-GuoGao-Community" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="join.repo">查看开源仓库</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v6H5V6h6"></path></svg>
+                </a>
+                <a class="about-link" href="https://www.guogaogroup.com/index.html" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="join.group">访问国高集团</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v6H5V6h6"></path></svg>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <strong>YYC³（YanYuCloudCube™ · 注册商标）</strong>
+            <span>言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future</span>
+            <span>万象归元于云枢 | 深栈智启新纪元 · All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</span>
+          </div>
+          <div class="footer-meta">
+            <div>© 2026 YYC³ Team · guogao.yyc3.fun</div>
+            <div><a href="mailto:admin@0379.email">admin@0379.email</a></div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="detailEyebrow"></p>
+          <h2 id="detailTitle"></h2>
+        </div>
+        <button class="icon-btn" type="button" id="detailClose" aria-label="关闭" data-i18n-aria="a11y.close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-meta" id="detailMeta"></div>
+      <div class="dialog-body" id="detailBody"></div>
+      <p class="dialog-note" id="detailNote"></p>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="applyDialog" aria-labelledby="applyTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="applyEyebrow"></p>
+          <h2 id="applyTitle" data-i18n="apply.title">申请内测</h2>
+        </div>
+        <button class="icon-btn" type="button" id="applyClose" aria-label="关闭" data-i18n-aria="a11y.close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p class="dialog-note" id="applyTest" style="margin-top: var(--space-4); border-top: 0; padding-top: 0;"></p>
+      <form id="applyForm" novalidate>
+        <div class="field">
+          <label for="applyName" data-i18n="apply.name">姓名或昵称</label>
+          <input id="applyName" name="name" type="text" autocomplete="name" maxlength="40" required placeholder="怎么称呼你" data-i18n-ph="apply.namePh" aria-describedby="applyHint applyError">
+        </div>
+        <div class="field">
+          <label for="applyIdentity" data-i18n="apply.identity">参与者身份</label>
+          <select id="applyIdentity" name="identity" required aria-describedby="applyHint applyError"></select>
+        </div>
+        <div class="field">
+          <label for="applyScene" data-i18n="apply.scene">研究方向或使用场景</label>
+          <textarea id="applyScene" name="scene" maxlength="300" placeholder="例如：日常文献整理与课题组协作" data-i18n-ph="apply.scenePh" aria-describedby="applyHint"></textarea>
+        </div>
+        <p class="field-hint" id="applyHint" data-i18n="apply.hint">这是离线演示表单，不会提交或保存到服务器。</p>
+        <p class="form-error" id="applyError" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" type="button" id="applyCancel" data-i18n="apply.cancel">取消</button>
+          <button class="btn btn-primary" type="submit" data-i18n="apply.submit">提交演示申请</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding: 24px; color: var(--text);">请启用 JavaScript 查看完整交互页面。 / Please enable JavaScript to view the full interactive page.</p></noscript>
+
+  <script>
+    /* ═══ 双语词典 ═══ */
+    const I18N = {
+      zh: {
+        'skip.link': '跳到主要内容',
+        'meta.title': '国高 · 科研用户社区 · guogao.yyc3.fun | YYC³',
+        'meta.description': '国高 · 科研用户社区——让每一份反馈，推动产品进步。交流科研实践，参与产品内测，与我们一起把科研工具做得更好。',
+        'brand.aria': '国高 · 科研用户社区首页',
+        'brand.name': '国高 · 科研用户社区',
+        'a11y.sidebar': '社区导航',
+        'a11y.menu': '切换导航',
+        'a11y.clock': '当前时间',
+        'a11y.share': '分享页面',
+        'a11y.lang': '切换语言',
+        'a11y.theme': '切换主题',
+        'a11y.close': '关闭',
+        'search.label': '搜索讨论、圈子与内测',
+        'search.placeholder': '搜索讨论、圈子与内测',
+        'search.summary': '找到 {n} 条相关内容',
+        'search.none': '没有找到匹配内容',
+        'search.clear': '清除',
+        'nav.label': '主导航',
+        'nav.overview': '总览',
+        'nav.square': '社区广场',
+        'nav.circles': '产品圈子',
+        'nav.tests': '产品内测',
+        'nav.feedback': '反馈链路',
+        'nav.join': '参与指南',
+        'sidebar.note': '交流科研实践，参与产品内测，把反馈接进产品迭代。',
+        'topbar.eyebrow': 'RESEARCH COMMUNITY',
+        'hero.eyebrow': '科研共创空间',
+        'hero.title1': '国高',
+        'hero.title2': '科研用户社区',
+        'hero.tagline': '让每一份反馈，推动产品进步。',
+        'hero.lead': '交流科研实践，参与产品内测，与我们一起把科研工具做得更好。',
+        'hero.ctaPrimary': '进入社区广场',
+        'hero.ctaSecondary': '参与产品内测',
+        'hero.note': '由 YYC³ Team 构建的科研用户反馈社区',
+        'art.core': '国高',
+        'art.ask': '提问',
+        'art.beta': '内测',
+        'art.feedback': '反馈',
+        'art.iterate': '迭代',
+        'stats.aria': '社区结构',
+        'stats.categories': '讨论分类',
+        'stats.states': '反馈阶段',
+        'stats.types': '反馈类型',
+        'stats.identities': '参与者身份',
+        'common.demo': '演示数据',
+        'square.title': '社区广场',
+        'square.desc': '把问题带回共同体：提问带上环境与复现步骤，分享写下可复用的做法，建议说明真实场景。',
+        'square.filterAria': '按分类筛选帖子',
+        'square.all': '全部',
+        'square.empty': '没有找到匹配的讨论，试试更短的关键词或切换分类。',
+        'square.replies': '示例回复 {n}',
+        'square.readMore': '阅读全文',
+        'square.official': '官方',
+        'circles.title': '产品圈子',
+        'circles.desc': '按研究场景组织话题，只关注与你当前工作相关的讨论。',
+        'circles.empty': '没有找到匹配的圈子。',
+        'circles.open': '查看圈子',
+        'circles.demoNote': '演示圈子：描述与标签用于呈现社区界面结构，真实圈子由社区应用管理。',
+        'tests.title': '产品内测',
+        'tests.desc': '在真实科研场景里试用新功能：报名、体验、按结构化字段回传测试反馈。',
+        'tests.empty': '没有找到匹配的内测活动。',
+        'tests.status.recruiting': '招募中',
+        'tests.status.active': '进行中',
+        'tests.status.done': '已结束',
+        'tests.apply': '申请内测',
+        'tests.applyAria': '申请内测：{name}',
+        'tests.demoNote': '演示活动：以下内测为界面示例，真实报名入口由社区应用提供。',
+        'feedback.title': '反馈链路',
+        'feedback.desc': '每一条反馈都有明确的状态：从进入反馈池到上线验证，过程可见、结果可回溯。',
+        'feedback.pipelineTitle': '一条反馈如何被处理',
+        'feedback.pipelineDesc': '产品问题、功能建议与测试反馈使用同一套状态语言，减少来回追问。',
+        'feedback.declinedNote': '如果暂不采纳，会说明原因并保留记录，方便后续重新评估。',
+        'feedback.listTitle': '示例反馈',
+        'feedback.filterAria': '按状态筛选反馈',
+        'feedback.all': '全部',
+        'feedback.empty': '没有找到匹配的反馈。',
+        'feedback.typeLabel': '反馈类型',
+        'join.title': '参与指南',
+        'join.desc': '从注册身份到参与内测，四步进入科研用户社区。',
+        'join.aboutTitle': '以科研场景为中心，把反馈变成可追踪的改进。',
+        'join.aboutDesc': '国高 · 科研用户社区是面向高校教师、科研人员与硕博研究生的反馈社区：在社区广场交流实践，在产品圈子沉淀话题，在产品内测中体验新功能，并通过结构化反馈参与产品迭代。',
+        'join.stackAria': '技术栈',
+        'join.aboutNote': '本页为 guogao.yyc3.fun 的静态门户；账号、发帖与反馈服务由社区应用提供。',
+        'join.repo': '查看开源仓库',
+        'join.group': '访问国高集团',
+        'dialog.postNote': '演示内容：以上帖子为界面示例，用于展示社区广场的信息结构。',
+        'dialog.circleNote': '演示圈子：真实圈子与成员关系由社区应用管理。',
+        'dialog.feedbackNote': '演示反馈：状态与字段来自社区反馈模型，具体记录为界面示例。',
+        'dialog.testNote': '演示活动：真实招募与报名入口由社区应用提供。',
+        'dialog.metaReplies': '示例回复 {n}',
+        'dialog.metaCircle': '圈子',
+        'dialog.metaType': '类型',
+        'dialog.metaStatus': '状态',
+        'dialog.metaTags': '标签',
+        'apply.title': '申请内测',
+        'apply.eyebrow': 'BETA APPLICATION / 演示表单',
+        'apply.testPrefix': '内测活动：{name}',
+        'apply.name': '姓名或昵称',
+        'apply.namePh': '怎么称呼你',
+        'apply.identity': '参与者身份',
+        'apply.identityPh': '请选择身份',
+        'apply.scene': '研究方向或使用场景',
+        'apply.scenePh': '例如：日常文献整理与课题组协作',
+        'apply.hint': '这是离线演示表单，不会提交或保存到服务器。',
+        'apply.cancel': '取消',
+        'apply.submit': '提交演示申请',
+        'apply.errorName': '请填写姓名或昵称。',
+        'apply.errorIdentity': '请选择参与者身份。',
+        'apply.success': '已记录演示申请（本地演示，不会发送到服务器）：{name}',
+        'toast.copied': '页面链接已复制',
+        'toast.copyFail': '复制失败，请手动复制地址栏链接',
+        'toast.shareFail': '分享未完成'
+      },
+      en: {
+        'skip.link': 'Skip to main content',
+        'meta.title': 'GuoGao · Research User Community · guogao.yyc3.fun | YYC³',
+        'meta.description': 'GuoGao Research User Community — let every piece of feedback move the product forward. Exchange research practice, join beta programs, and build better research tools with us.',
+        'brand.aria': 'GuoGao Research User Community home',
+        'brand.name': 'GuoGao · Research Community',
+        'a11y.sidebar': 'Community navigation',
+        'a11y.menu': 'Toggle navigation',
+        'a11y.clock': 'Current time',
+        'a11y.share': 'Share page',
+        'a11y.lang': 'Switch language',
+        'a11y.theme': 'Toggle theme',
+        'a11y.close': 'Close',
+        'search.label': 'Search discussions, circles and beta programs',
+        'search.placeholder': 'Search discussions, circles and beta',
+        'search.summary': '{n} related items',
+        'search.none': 'No matching content',
+        'search.clear': 'Clear',
+        'nav.label': 'Main navigation',
+        'nav.overview': 'Overview',
+        'nav.square': 'Community Square',
+        'nav.circles': 'Product Circles',
+        'nav.tests': 'Beta Programs',
+        'nav.feedback': 'Feedback Loop',
+        'nav.join': 'Participate',
+        'sidebar.note': 'Exchange research practice, join beta programs, and bring feedback into product iteration.',
+        'topbar.eyebrow': 'RESEARCH COMMUNITY',
+        'hero.eyebrow': 'Research Co-creation Space',
+        'hero.title1': 'GuoGao',
+        'hero.title2': 'Research Community',
+        'hero.tagline': 'Let every piece of feedback move the product forward.',
+        'hero.lead': 'Exchange research practice, join beta programs, and build better research tools with us.',
+        'hero.ctaPrimary': 'Enter Community Square',
+        'hero.ctaSecondary': 'Join Beta Programs',
+        'hero.note': 'A research-user feedback community built by YYC³ Team',
+        'art.core': 'GuoGao',
+        'art.ask': 'Ask',
+        'art.beta': 'Beta',
+        'art.feedback': 'Feedback',
+        'art.iterate': 'Iterate',
+        'stats.aria': 'Community structure',
+        'stats.categories': 'Discussion categories',
+        'stats.states': 'Feedback stages',
+        'stats.types': 'Feedback types',
+        'stats.identities': 'Participant identities',
+        'common.demo': 'Demo data',
+        'square.title': 'Community Square',
+        'square.desc': 'Bring questions back to the community: include your setup and reproduction steps, write reusable field notes, and describe real scenarios behind suggestions.',
+        'square.filterAria': 'Filter posts by category',
+        'square.all': 'All',
+        'square.empty': 'No matching discussions. Try a shorter keyword or another category.',
+        'square.replies': 'Demo replies {n}',
+        'square.readMore': 'Read more',
+        'square.official': 'Official',
+        'circles.title': 'Product Circles',
+        'circles.desc': 'Topics organized by research scenario, so you only follow conversations relevant to your current work.',
+        'circles.empty': 'No matching circles.',
+        'circles.open': 'View circle',
+        'circles.demoNote': 'Demo circles: descriptions and tags illustrate the community interface; real circles are managed by the community app.',
+        'tests.title': 'Beta Programs',
+        'tests.desc': 'Try new features in real research settings: apply, test, and send structured test feedback.',
+        'tests.empty': 'No matching beta programs.',
+        'tests.status.recruiting': 'Recruiting',
+        'tests.status.active': 'In progress',
+        'tests.status.done': 'Completed',
+        'tests.apply': 'Apply for beta',
+        'tests.applyAria': 'Apply for beta: {name}',
+        'tests.demoNote': 'Demo programs: these listings illustrate the interface; real sign-up is provided by the community app.',
+        'feedback.title': 'Feedback Loop',
+        'feedback.desc': 'Every piece of feedback has a clear status: from intake to release verification, the process is visible and traceable.',
+        'feedback.pipelineTitle': 'How feedback moves through the loop',
+        'feedback.pipelineDesc': 'Product issues, feature suggestions and test feedback share one status language, reducing back-and-forth.',
+        'feedback.declinedNote': 'If declined, the reason is documented and kept for future reconsideration.',
+        'feedback.listTitle': 'Sample feedback',
+        'feedback.filterAria': 'Filter feedback by status',
+        'feedback.all': 'All',
+        'feedback.empty': 'No matching feedback.',
+        'feedback.typeLabel': 'Feedback type',
+        'join.title': 'Participate',
+        'join.desc': 'Four steps from creating your profile to joining a beta program.',
+        'join.aboutTitle': 'Organized around research scenarios, with feedback that can be traced.',
+        'join.aboutDesc': 'GuoGao Research User Community is a feedback community for faculty, researchers and graduate students: exchange practice in the square, gather topics in product circles, try new features in beta programs, and shape product iteration through structured feedback.',
+        'join.stackAria': 'Technology stack',
+        'join.aboutNote': 'This page is the static portal for guogao.yyc3.fun; accounts, posting and feedback services are provided by the community app.',
+        'join.repo': 'View open-source repository',
+        'join.group': 'Visit GuoGao Group',
+        'dialog.postNote': 'Demo content: the post above illustrates the information structure of the Community Square.',
+        'dialog.circleNote': 'Demo circle: real circles and memberships are managed by the community app.',
+        'dialog.feedbackNote': 'Demo feedback: statuses and fields come from the community feedback model; the record is an interface example.',
+        'dialog.testNote': 'Demo program: real recruiting and sign-up are provided by the community app.',
+        'dialog.metaReplies': 'Demo replies {n}',
+        'dialog.metaCircle': 'Circle',
+        'dialog.metaType': 'Type',
+        'dialog.metaStatus': 'Status',
+        'dialog.metaTags': 'Tags',
+        'apply.title': 'Apply for beta',
+        'apply.eyebrow': 'BETA APPLICATION / demo form',
+        'apply.testPrefix': 'Beta program: {name}',
+        'apply.name': 'Name or nickname',
+        'apply.namePh': 'How should we address you',
+        'apply.identity': 'Participant identity',
+        'apply.identityPh': 'Select an identity',
+        'apply.scene': 'Research area or use case',
+        'apply.scenePh': 'For example: literature notes and lab collaboration',
+        'apply.hint': 'This is an offline demo form. It will not submit or save to any server.',
+        'apply.cancel': 'Cancel',
+        'apply.submit': 'Submit demo application',
+        'apply.errorName': 'Please enter a name or nickname.',
+        'apply.errorIdentity': 'Please choose a participant identity.',
+        'apply.success': 'Demo application recorded (local demo, nothing sent): {name}',
+        'toast.copied': 'Page link copied',
+        'toast.copyFail': 'Copy failed. Please copy the address bar link manually.',
+        'toast.shareFail': 'Share was not completed'
+      }
+    };
+
+    /* ═══ 演示数据 · 结构与字段来自 GuoGao 社区模型 ═══ */
+    const CATEGORIES = [
+      { key: 'help', zh: '使用求助', en: 'Help', color: 'var(--accent-c)' },
+      { key: 'experience', zh: '经验分享', en: 'Field Notes', color: 'var(--accent-e)' },
+      { key: 'discussion', zh: '产品讨论', en: 'Product Talk', color: 'var(--accent-v)' },
+      { key: 'suggestion', zh: '产品建议', en: 'Suggestions', color: 'var(--accent-p)' },
+      { key: 'official', zh: '官方公告', en: 'Announcements', color: 'var(--accent-o)' }
+    ];
+
+    const POSTS = [
+      {
+        id: 'p1', cat: 'official', official: true, date: '2026-12-18', replies: 3,
+        circle: { zh: '社区公告', en: 'Announcements' },
+        author: { zh: 'YYC³ 社区团队', en: 'YYC³ Community Team' },
+        identity: { zh: '社区团队', en: 'Community team' },
+        avatar: { zh: 'Y', en: 'Y' },
+        title: { zh: '国高科研用户社区开启公测：把反馈接进产品迭代', en: 'GuoGao Research Community opens its beta: feedback wired into product iteration' },
+        body: {
+          zh: '社区广场、产品圈子、产品内测与反馈链路现已开放。你可以在广场交流科研实践，在圈子里找到同路人，通过结构化反馈表单提交问题、建议与测试反馈，并追踪每一条反馈的处理状态。\n\n欢迎从你最熟悉的科研场景开始，把真实遇到的问题带进来。',
+          en: 'The Community Square, Product Circles, Beta Programs and Feedback Loop are now open. Exchange research practice in the square, find your peers in circles, submit issues, suggestions and test feedback through structured forms, and follow the status of every piece of feedback.\n\nStart from the research workflow you know best and bring a real problem into the community.'
+        }
+      },
+      {
+        id: 'p2', cat: 'help', official: false, date: '2026-12-21', replies: 2,
+        circle: { zh: '产品内测', en: 'Beta Programs' },
+        author: { zh: '林岚', en: 'Lin Lan' },
+        identity: { zh: '硕士生', en: 'Master’s student' },
+        avatar: { zh: '林', en: 'L' },
+        title: { zh: '内测报名后一直显示待审核，应该去哪里看进度？', en: 'Beta application still shows as pending; where can I check the status?' },
+        body: {
+          zh: '周三提交了文献工作台的内测申请，页面提示等待审核。想确认审核一般需要多久，以及是否会在消息中心收到通知。\n\n如果有审核结果，是直接在这里更新，还是需要重新进入活动页查看？',
+          en: 'I submitted an application for the literature workspace beta on Wednesday and the page says it is waiting for review. How long does review usually take, and will I receive a notification in the message center?\n\nWill the result update on this page or do I need to reopen the program page?'
+        }
+      },
+      {
+        id: 'p3', cat: 'experience', official: false, date: '2026-12-20', replies: 4,
+        circle: { zh: '学术写作', en: 'Academic Writing' },
+        author: { zh: '周远', en: 'Zhou Yuan' },
+        identity: { zh: '博士生', en: 'PhD student' },
+        avatar: { zh: '周', en: 'Z' },
+        title: { zh: '把组会纪要整理成可搜索的经验帖：我的三步做法', en: 'Turning lab meeting notes into searchable field posts: my three-step routine' },
+        body: {
+          zh: '第一步先记录结论与待办，第二步补充复现步骤和文献链接，第三步用统一标签归档到课题组圈子。坚持两个月后，组里新同学查历史问题快了很多。\n\n关键不是写得多，而是让下一次搜索能直接找到当时的判断依据。',
+          en: 'First I record conclusions and action items. Second I add reproduction steps and literature links. Third I archive everything under consistent tags in our lab circle. After two months, new lab members find past decisions much faster.\n\nThe point is not writing more, but making the reasoning behind a decision easy to find next time.'
+        }
+      },
+      {
+        id: 'p4', cat: 'discussion', official: false, date: '2026-12-19', replies: 5,
+        circle: { zh: '科研效率', en: 'Research Efficiency' },
+        author: { zh: '陈慕白', en: 'Chen Mubai' },
+        identity: { zh: '科研人员', en: 'Researcher' },
+        avatar: { zh: '陈', en: 'C' },
+        title: { zh: '科研工具里，你最想先解决哪个环节？', en: 'Which research workflow step should be fixed first?' },
+        body: {
+          zh: '文献导入、数据清洗、实验记录、写作协作，每个环节都有不少细碎的断点。想听听大家最近最想优化的是哪一个环节，以及现在是怎么绕过去的。\n\n也欢迎说说你目前的工作流里，哪个动作最消耗注意力。',
+          en: 'Literature import, data cleaning, lab notes and writing collaboration all have small breakpoints. Which step do you most want to improve right now, and how do you work around it today?\n\nIt would also help to hear which action in your current workflow drains the most attention.'
+        }
+      },
+      {
+        id: 'p5', cat: 'suggestion', official: false, date: '2026-12-22', replies: 1,
+        circle: { zh: '反馈链路', en: 'Feedback Loop' },
+        author: { zh: '苏禾', en: 'Su He' },
+        identity: { zh: '高校教师', en: 'Faculty' },
+        avatar: { zh: '苏', en: 'S' },
+        title: { zh: '建议反馈详情页增加「预计处理版本」与变更说明', en: 'Suggest adding an expected release and change notes to feedback detail' },
+        body: {
+          zh: '如果每条已计划的反馈都能显示预计版本和变更说明，提交者就不用反复追问进度，也方便在版本发布后核对是否解决。\n\n对于暂不采纳的反馈，也建议保留原因，避免相似问题重复提交。',
+          en: 'If every planned item showed an expected release and change notes, submitters would not need to ask for updates and could verify the fix after release.\n\nFor declined feedback, keeping the reason visible would also help avoid duplicate submissions of similar issues.'
+        }
+      },
+      {
+        id: 'p6', cat: 'discussion', official: false, date: '2026-12-17', replies: 3,
+        circle: { zh: '数据分析', en: 'Data & Analysis' },
+        author: { zh: '许知微', en: 'Xu Zhiwei' },
+        identity: { zh: '博士生', en: 'PhD student' },
+        avatar: { zh: '许', en: 'X' },
+        title: { zh: '导出数据时选 CSV 还是 Parquet？想听听不同场景的经验', en: 'CSV or Parquet for data export? Looking for experience across scenarios' },
+        body: {
+          zh: '目前的实验数据量不大，但之后会接入连续采集的数据。想了解大家在表格查看、长期归档和复现分析时分别怎么选格式。\n\n也想知道导出时是否应该同时保留原始精度与字段说明。',
+          en: 'Our experiment datasets are small for now, but continuous collection is coming. How do you choose export formats for spreadsheet review, long-term archiving and reproducible analysis?\n\nAlso curious whether exports should keep original precision and field descriptions together.'
+        }
+      }
+    ];
+
+    const CIRCLES = [
+      {
+        id: 'c1', icon: 'spark',
+        name: { zh: '科研效率', en: 'Research Efficiency' },
+        desc: { zh: '文献检索、数据处理与实验记录：交流真正省时间的科研工作流。', en: 'Literature search, data processing and lab notes: workflows that genuinely save time.' },
+        tags: { zh: ['工作流', '效率', '工具'], en: ['Workflow', 'Efficiency', 'Tools'] }
+      },
+      {
+        id: 'c2', icon: 'book',
+        name: { zh: '文献知识库', en: 'Literature & Knowledge' },
+        desc: { zh: '文献管理、阅读笔记与引用整理，把零散资料沉淀成可检索的知识库。', en: 'Reference management, reading notes and citations that turn scattered papers into a searchable knowledge base.' },
+        tags: { zh: ['文献管理', '笔记', '引用'], en: ['References', 'Notes', 'Citations'] }
+      },
+      {
+        id: 'c3', icon: 'chart',
+        name: { zh: '数据分析', en: 'Data & Analysis' },
+        desc: { zh: '统计方法、可视化与复现分析，交流从原始数据到结论之间的每一步。', en: 'Statistics, visualization and reproducible analysis: every step from raw data to conclusions.' },
+        tags: { zh: ['统计', '可视化', '复现'], en: ['Statistics', 'Visualization', 'Reproducibility'] }
+      },
+      {
+        id: 'c4', icon: 'pen',
+        name: { zh: '学术写作', en: 'Academic Writing' },
+        desc: { zh: '论文写作、基金申请与组会表达，分享可复用的结构与修改经验。', en: 'Paper writing, grant proposals and lab presentations: reusable structures and revision habits.' },
+        tags: { zh: ['论文', '基金', '组会'], en: ['Papers', 'Grants', 'Lab meetings'] }
+      },
+      {
+        id: 'c5', icon: 'users',
+        name: { zh: '课题组协作', en: 'Lab Collaboration' },
+        desc: { zh: '组会纪要、任务分工与资料共享，让团队里的知识流动起来。', en: 'Meeting notes, task ownership and shared materials that keep knowledge moving inside a lab.' },
+        tags: { zh: ['组会', '任务', '共享'], en: ['Meetings', 'Tasks', 'Sharing'] }
+      }
+    ];
+
+    const TESTS = [
+      {
+        id: 't1', status: 'recruiting', icon: 'flask',
+        name: { zh: '科研文献工作台 · 内测招募', en: 'Research Literature Workspace · Beta Recruitment' },
+        desc: { zh: '验证批量导入、标签体系与笔记联动，面向高校教师、科研人员与硕博研究生开放。', en: 'Validate bulk import, tagging and linked notes with faculty, researchers and graduate students.' },
+        meta: {
+          zh: [['招募对象', '高校教师、科研人员、博士生、硕士生'], ['形式', '4 周线上内测 · 每周一次回访']],
+          en: [['Who', 'Faculty, researchers, PhD and master’s students'], ['Format', '4-week online beta · weekly check-in']]
+        }
+      },
+      {
+        id: 't2', status: 'active', icon: 'layers',
+        name: { zh: '实验数据记录 · 反馈迭代', en: 'Experiment Data Notes · Feedback Iteration' },
+        desc: { zh: '围绕记录模板、字段校验与导出流程收集连续反馈，持续调整交互细节。', en: 'Collecting continuous feedback on note templates, field validation and export flow to refine interaction details.' },
+        meta: {
+          zh: [['当前阶段', '进行中 · 第二轮反馈收集'], ['关注重点', '记录模板与导出格式']],
+          en: [['Stage', 'In progress · second feedback round'], ['Focus', 'Note templates and export formats']]
+        }
+      },
+      {
+        id: 't3', status: 'done', icon: 'check',
+        name: { zh: '学术写作辅助 · 首轮共创', en: 'Academic Writing Assistant · First Co-creation' },
+        desc: { zh: '首轮共创已结束，反馈已归档并进入反馈链路评估。', en: 'The first co-creation round is complete; feedback is archived and under review in the feedback loop.' },
+        meta: {
+          zh: [['状态', '已结束 · 反馈已归档'], ['结果', '进入反馈链路评估']],
+          en: [['Status', 'Completed · feedback archived'], ['Outcome', 'Under feedback loop review']]
+        }
+      }
+    ];
+
+    const FEEDBACK_STATES = [
+      { key: 'pending', zh: '待处理', en: 'Pending', color: 'var(--text2)', desc: { zh: '已进入反馈池，等待社区团队受理与分类。', en: 'Logged in the feedback pool, waiting for triage and classification.' } },
+      { key: 'accepted', zh: '已受理', en: 'Accepted', color: 'var(--accent-c)', desc: { zh: '已确认问题或需求成立，补充上下文与影响范围。', en: 'Confirmed as a valid issue or request; context and impact are gathered.' } },
+      { key: 'processing', zh: '处理中', en: 'In progress', color: 'var(--accent-o)', desc: { zh: '正在复现问题或评估方案，可能需要进一步沟通。', en: 'Reproducing the issue or evaluating a solution; follow-up may be needed.' } },
+      { key: 'planned', zh: '已计划', en: 'Planned', color: 'var(--accent-v)', desc: { zh: '已进入排期，会关联具体版本与变更说明。', en: 'Scheduled with a concrete release and change notes.' } },
+      { key: 'shipped', zh: '已完成', en: 'Shipped', color: 'var(--accent-e)', desc: { zh: '已完成并上线，提交者可回访验证。', en: 'Done and released; submitters can verify the result.' } },
+      { key: 'declined', zh: '暂不采纳', en: 'Declined', color: 'var(--accent-r)', desc: { zh: '会说明原因并保留记录，方便后续重新评估。', en: 'Reason will be documented and kept for future reconsideration.' } }
+    ];
+
+    const FEEDBACK_TYPES = {
+      issue: { zh: '产品问题', en: 'Product issue' },
+      suggestion: { zh: '功能建议', en: 'Feature suggestion' },
+      test: { zh: '测试反馈', en: 'Test feedback' }
+    };
+
+    const FEEDBACK = [
+      {
+        id: 'f1', status: 'planned', type: 'suggestion',
+        title: { zh: '反馈详情页显示预计处理版本', en: 'Show expected release on feedback detail' },
+        desc: { zh: '提交者希望直接看到计划版本与变更说明，减少反复追问进度。', en: 'Submitters want to see the planned version and change notes instead of asking for updates.' }
+      },
+      {
+        id: 'f2', status: 'processing', type: 'suggestion',
+        title: { zh: '批量导入文献时支持去重预览', en: 'Deduplication preview for bulk literature import' },
+        desc: { zh: '导入前先展示重复条目与保留规则，避免导入后再手动清理。', en: 'Show duplicates and keep rules before import, so cleanup does not happen after the fact.' }
+      },
+      {
+        id: 'f3', status: 'shipped', type: 'issue',
+        title: { zh: '移动端内测报名按钮被底部栏遮挡', en: 'Mobile beta sign-up button obscured by bottom bar' },
+        desc: { zh: '在窄屏设备上调整底部安全间距，并补充触控区域检查。', en: 'Adjusted bottom safe spacing on narrow screens and added a touch-target check.' }
+      },
+      {
+        id: 'f4', status: 'pending', type: 'test',
+        title: { zh: '组会纪要导出后标题层级丢失', en: 'Heading levels lost when exporting meeting notes' },
+        desc: { zh: '测试反馈：从社区导出纪要后，二级与三级标题被合并为正文。', en: 'Test feedback: after exporting notes from the community, h2 and h3 levels collapsed into body text.' }
+      }
+    ];
+
+    const STEPS = [
+      { num: '01', title: { zh: '注册并完善身份', en: 'Create your profile' }, desc: { zh: '选择高校教师、科研人员、博士生、硕士生或其他身份，让讨论更有语境。', en: 'Choose faculty, researcher, PhD student, master’s student or another identity so conversations carry context.' } },
+      { num: '02', title: { zh: '加入产品圈子', en: 'Join a product circle' }, desc: { zh: '按研究场景订阅圈子，只关注与你当前工作相关的话题。', en: 'Subscribe to circles by research scenario and follow only topics relevant to your current work.' } },
+      { num: '03', title: { zh: '分享与讨论', en: 'Share and discuss' }, desc: { zh: '提问时带上使用环境与复现步骤；分享经验时写下可复用的做法。', en: 'Include your setup and reproduction steps in questions; write reusable practices when sharing experience.' } },
+      { num: '04', title: { zh: '参与内测与反馈', en: 'Join beta and give feedback' }, desc: { zh: '报名最新的产品内测，提交结构化反馈，并追踪每条反馈的处理状态。', en: 'Apply for current beta programs, submit structured feedback, and follow the status of each item.' } }
+    ];
+
+    const STATS = [
+      { num: '05', labelKey: 'stats.categories' },
+      { num: '06', labelKey: 'stats.states' },
+      { num: '03', labelKey: 'stats.types' },
+      { num: '05', labelKey: 'stats.identities' }
+    ];
+
+    const IDENTITIES = [
+      { zh: '高校教师', en: 'Faculty' },
+      { zh: '科研人员', en: 'Researcher' },
+      { zh: '博士生', en: 'PhD student' },
+      { zh: '硕士生', en: 'Master’s student' },
+      { zh: '其他', en: 'Other' }
+    ];
+  </script>
+  <script>
+    /* ═══ 工具函数 ═══ */
+    const LANG_KEY = 'yyc3:guogao:lang:v1';
+    const THEME_KEY = 'yyc3:theme';
+    const ICONS = {
+      spark: '<path d="M12 2.5 13.9 9l6.6 3-6.6 2-1.9 7-2.4-7L3 12l6.6-3zM19 3v5m-2.5-2.5h5"/>',
+      book: '<path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zM14 7a3 3 0 0 1 3-3h3v14h-3a3 3 0 0 0-3 3M7 8h4m-4 4h4"/>',
+      chart: '<path d="M4 4v16h16M8 15v-4m5 4V6m5 9v-6"/>',
+      pen: '<path d="m14 5 5 5M4 20l4-.7L20 7l-4-4L4.7 15z"/>',
+      flask: '<path d="M9 3h6m-5 0v7l-5.5 8a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 10V3M8 15h8"/>',
+      layers: '<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+      check: '<path d="m5 12 5 5 9-10"/>',
+      users: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m4 9v-2a5 5 0 0 0-3-4.6"/>',
+      arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+      message: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4A8.5 8.5 0 1 1 21 11.5zM8 12h.1m4 0h.1m4 0h.1"/>'
+    };
+
+    let currentLang = 'zh';
+    let currentSection = 'overview';
+    let inited = false;
+    let toastTimer = null;
+    const state = { query: '', cat: 'all', status: 'all' };
+
+    function $(selector, root) { return (root || document).querySelector(selector); }
+    function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+    function escHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+    function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    function t(key) {
+      var dict = I18N[currentLang] || I18N.zh;
+      if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+      if (I18N.zh && Object.prototype.hasOwnProperty.call(I18N.zh, key)) return I18N.zh[key];
+      return key;
+    }
+    function tf(key, vars) {
+      var text = t(key);
+      Object.keys(vars || {}).forEach(function (k) {
+        text = text.split('{' + k + '}').join(String(vars[k]));
+      });
+      return text;
+    }
+    function textOf(value) {
+      if (value == null) return '';
+      if (typeof value === 'string') return value;
+      return value[currentLang] || value.zh || '';
+    }
+    function bothText(value) {
+      if (value == null) return '';
+      if (typeof value === 'string') return value;
+      return (value.zh || '') + ' ' + (value.en || '');
+    }
+    function localizedList(value) {
+      if (!value) return [];
+      if (Array.isArray(value)) return value;
+      return value[currentLang] || value.zh || [];
+    }
+    function svgIcon(name, size) {
+      var path = ICONS[name] || ICONS.spark;
+      var px = size || 18;
+      return '<svg class="icon" width="' + px + '" height="' + px + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+    }
+    function catOf(key) { return CATEGORIES.find(function (c) { return c.key === key; }) || null; }
+    function stateOf(key) { return FEEDBACK_STATES.find(function (s) { return s.key === key; }) || null; }
+    function statusColor(key) {
+      if (key === 'recruiting') return 'var(--accent-e)';
+      if (key === 'active') return 'var(--accent-o)';
+      return 'var(--text3)';
+    }
+    function canMatch(query) { return !query || query.length > 0; }
+    function matches(text, query) { return !query || String(text || '').toLowerCase().indexOf(query) !== -1; }
+    function currentQuery() { return state.query.trim().toLowerCase(); }
+
+    /* ═══ 数据筛选 ═══ */
+    function filteredPosts() {
+      var q = currentQuery();
+      return POSTS.filter(function (p) {
+        if (state.cat !== 'all' && p.cat !== state.cat) return false;
+        if (!canMatch(q)) return true;
+        var cat = catOf(p.cat);
+        return matches([bothText(p.title), bothText(p.body), bothText(p.author), bothText(p.identity), bothText(p.circle), cat ? bothText(cat) : ''].join(' '), q);
+      });
+    }
+    function filteredCircles() {
+      var q = currentQuery();
+      return CIRCLES.filter(function (c) {
+        if (!canMatch(q)) return true;
+        return matches([bothText(c.name), bothText(c.desc), bothText({ zh: localizedList(c.tags).join(' '), en: (c.tags.en || []).join(' ') }), bothText(c.tags)].join(' '), q);
+      });
+    }
+    function filteredTests() {
+      var q = currentQuery();
+      return TESTS.filter(function (x) {
+        if (!canMatch(q)) return true;
+        return matches([bothText(x.name), bothText(x.desc), bothText(x.meta)].join(' '), q);
+      });
+    }
+    function filteredFeedback() {
+      var q = currentQuery();
+      return FEEDBACK.filter(function (f) {
+        if (state.status !== 'all' && f.status !== state.status) return false;
+        if (!canMatch(q)) return true;
+        var st = stateOf(f.status);
+        var type = FEEDBACK_TYPES[f.type] || {};
+        return matches([bothText(f.title), bothText(f.desc), bothText(type), st ? bothText(st) : ''].join(' '), q);
+      });
+    }
+
+    /* ═══ 渲染：结构统计 ═══ */
+    function renderStats() {
+      $('#statStrip').innerHTML = STATS.map(function (s) {
+        return '<div class="stat-item"><span class="stat-num">' + escHtml(s.num) + '</span><span class="stat-label">' + escHtml(t(s.labelKey)) + '</span></div>';
+      }).join('');
+    }
+
+    /* ═══ 渲染：社区广场 ═══ */
+    function renderCatChips() {
+      var counts = {};
+      POSTS.forEach(function (p) { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+      var chips = [{ key: 'all', color: 'var(--text3)' }].concat(CATEGORIES);
+      $('#catChips').innerHTML = chips.map(function (c) {
+        var label = c.key === 'all' ? t('square.all') : textOf(c);
+        var count = c.key === 'all' ? POSTS.length : (counts[c.key] || 0);
+        return '<button class="chip" type="button" data-cat="' + escHtml(c.key) + '" aria-pressed="' + (state.cat === c.key ? 'true' : 'false') + '" style="--cat-color:' + c.color + '"><span class="chip-dot" aria-hidden="true"></span>' + escHtml(label) + '<span class="chip-count">' + count + '</span></button>';
+      }).join('');
+    }
+
+    function renderPosts() {
+      var list = filteredPosts();
+      $('#postList').innerHTML = list.map(function (p) {
+        var cat = catOf(p.cat);
+        var catLabel = cat ? textOf(cat) : '';
+        var catColor = cat ? cat.color : 'var(--text3)';
+        var firstLine = textOf(p.body).split('\n')[0];
+        return '<article class="post-card" data-od-id="post">' +
+          '<div class="post-aside">' +
+            '<span class="avatar" aria-hidden="true">' + escHtml(textOf(p.avatar)) + '</span>' +
+            '<span class="post-author">' + escHtml(textOf(p.author)) + '</span>' +
+            '<span class="post-identity">' + escHtml(textOf(p.identity)) + '</span>' +
+            '<span class="post-date">' + escHtml(p.date) + '</span>' +
+          '</div>' +
+          '<div class="post-main">' +
+            '<div class="post-tags">' +
+              '<span class="tag" style="--cat-color:' + catColor + '"><i aria-hidden="true"></i>' + escHtml(catLabel) + '</span>' +
+              (p.official ? '<span class="tag" style="--cat-color:var(--accent-o)"><i aria-hidden="true"></i>' + escHtml(t('square.official')) + '</span>' : '') +
+              '<span class="post-circle">' + escHtml(textOf(p.circle)) + '</span>' +
+            '</div>' +
+            '<button class="post-title-btn" type="button" data-open-kind="post" data-id="' + escHtml(p.id) + '" aria-haspopup="dialog">' + escHtml(textOf(p.title)) + '</button>' +
+            '<p class="post-excerpt">' + escHtml(firstLine) + '</p>' +
+            '<div class="post-foot"><span>' + escHtml(tf('square.replies', { n: p.replies })) + '</span><button class="link-btn" type="button" data-open-kind="post" data-id="' + escHtml(p.id) + '" aria-haspopup="dialog">' + escHtml(t('square.readMore')) + svgIcon('arrow', 14) + '</button></div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      $('#postEmpty').hidden = list.length > 0;
+    }
+
+    /* ═══ 渲染：产品圈子 ═══ */
+    function renderCircles() {
+      var list = filteredCircles();
+      $('#circleList').innerHTML = list.map(function (c, i) {
+        var tags = localizedList(c.tags).map(function (tag) {
+          return '<span class="circle-tag"># ' + escHtml(tag) + '</span>';
+        }).join('');
+        return '<button class="circle-row" type="button" data-open-kind="circle" data-id="' + escHtml(c.id) + '" aria-haspopup="dialog">' +
+          '<span class="circle-index" aria-hidden="true">0' + (i + 1) + '</span>' +
+          '<span class="circle-icon">' + svgIcon(c.icon, 20) + '</span>' +
+          '<span class="circle-info">' +
+            '<span class="circle-title">' + escHtml(textOf(c.name)) + '</span>' +
+            '<span class="circle-desc">' + escHtml(textOf(c.desc)) + '</span>' +
+            '<span class="circle-tags">' + tags + '</span>' +
+          '</span>' +
+          '<span class="arrow">' + svgIcon('arrow', 16) + '</span>' +
+        '</button>';
+      }).join('');
+      $('#circleEmpty').hidden = list.length > 0;
+    }
+
+    /* ═══ 渲染：产品内测 ═══ */
+    function renderTests() {
+      var list = filteredTests();
+      var grid = $('#testGrid');
+      if (!list.length) {
+        grid.innerHTML = '';
+        $('#testEmpty').hidden = false;
+        return;
+      }
+      $('#testEmpty').hidden = true;
+      var spot = list[0];
+      var rest = list.slice(1);
+      var spotMeta = spot.meta[currentLang] || spot.meta.zh;
+      var spotHtml = '<article class="test-spot" data-od-id="test">' +
+        '<div class="test-spot-top"><span class="status-badge" style="--st-color:' + statusColor(spot.status) + '"><i aria-hidden="true"></i>' + escHtml(t('tests.status.' + spot.status)) + '</span><span class="demo-tag">' + escHtml(t('common.demo')) + '</span></div>' +
+        '<h3>' + escHtml(textOf(spot.name)) + '</h3>' +
+        '<p>' + escHtml(textOf(spot.desc)) + '</p>' +
+        '<dl class="meta-list">' + spotMeta.map(function (pair) {
+          return '<div class="meta-item"><dt>' + escHtml(pair[0]) + '</dt><dd>' + escHtml(pair[1]) + '</dd></div>';
+        }).join('') + '</dl>' +
+        '<div class="test-actions">' +
+          (spot.status === 'recruiting' ? '<button class="btn btn-primary" type="button" data-apply-test="' + escHtml(spot.id) + '" aria-haspopup="dialog" aria-label="' + escHtml(tf('tests.applyAria', { name: textOf(spot.name) })) + '">' + svgIcon('flask', 16) + '<span>' + escHtml(t('tests.apply')) + '</span></button>' : '') +
+        '</div>' +
+      '</article>';
+      var restHtml = '<div class="test-list">' + rest.map(function (x) {
+        return '<article class="test-row">' +
+          '<div class="test-row-head"><span class="status-badge" style="--st-color:' + statusColor(x.status) + '"><i aria-hidden="true"></i>' + escHtml(t('tests.status.' + x.status)) + '</span></div>' +
+          '<h3>' + escHtml(textOf(x.name)) + '</h3>' +
+          '<p>' + escHtml(textOf(x.desc)) + '</p>' +
+        '</article>';
+      }).join('') + '</div>';
+      grid.innerHTML = spotHtml + restHtml;
+    }
+
+    /* ═══ 渲染：反馈链路 ═══ */
+    function renderPipeline() {
+      var main = FEEDBACK_STATES.filter(function (s) { return s.key !== 'declined'; });
+      $('#pipeline').innerHTML = main.map(function (s, i) {
+        return '<div class="pipe-step">' +
+          '<span class="pipe-num">0' + (i + 1) + '</span>' +
+          '<div class="pipe-status" style="--st-color:' + s.color + '"><i aria-hidden="true"></i>' + escHtml(textOf(s)) + '</div>' +
+          '<p>' + escHtml(textOf(s.desc)) + '</p>' +
+        '</div>';
+      }).join('');
+    }
+    function renderStatusChips() {
+      var present = FEEDBACK_STATES.filter(function (s) {
+        return FEEDBACK.some(function (f) { return f.status === s.key; });
+      });
+      var html = '<button class="chip" type="button" data-status="all" aria-pressed="' + (state.status === 'all' ? 'true' : 'false') + '" style="--cat-color:var(--text3)"><span class="chip-dot" aria-hidden="true"></span>' + escHtml(t('feedback.all')) + '<span class="chip-count">' + FEEDBACK.length + '</span></button>';
+      html += present.map(function (s) {
+        var count = FEEDBACK.filter(function (f) { return f.status === s.key; }).length;
+        return '<button class="chip" type="button" data-status="' + escHtml(s.key) + '" aria-pressed="' + (state.status === s.key ? 'true' : 'false') + '" style="--cat-color:' + s.color + '"><span class="chip-dot" aria-hidden="true"></span>' + escHtml(textOf(s)) + '<span class="chip-count">' + count + '</span></button>';
+      }).join('');
+      $('#statusChips').innerHTML = html;
+    }
+    function renderFeedback() {
+      var list = filteredFeedback();
+      $('#feedbackList').innerHTML = list.map(function (f) {
+        var st = stateOf(f.status);
+        var type = FEEDBACK_TYPES[f.type] || {};
+        return '<button class="fb-row" type="button" data-open-kind="feedback" data-id="' + escHtml(f.id) + '" aria-haspopup="dialog">' +
+          '<span class="status-badge" style="--st-color:' + (st ? st.color : 'var(--text2)') + '"><i aria-hidden="true"></i>' + escHtml(st ? textOf(st) : '') + '</span>' +
+          '<span class="fb-main"><span class="fb-title">' + escHtml(textOf(f.title)) + '</span><span class="fb-sub">' + escHtml(t('feedback.typeLabel')) + ' · ' + escHtml(textOf(type)) + '</span></span>' +
+          '<span class="arrow">' + svgIcon('arrow', 16) + '</span>' +
+        '</button>';
+      }).join('');
+      $('#feedbackEmpty').hidden = list.length > 0;
+    }
+
+    /* ═══ 渲染：参与指南 ═══ */
+    function renderSteps() {
+      $('#stepList').innerHTML = STEPS.map(function (s) {
+        return '<div class="step-row">' +
+          '<span class="step-num" aria-hidden="true">' + escHtml(s.num) + '</span>' +
+          '<div><h3>' + escHtml(textOf(s.title)) + '</h3><p>' + escHtml(textOf(s.desc)) + '</p></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    /* ═══ 搜索摘要 ═══ */
+    function renderSearchSummary() {
+      var el = $('#searchSummary');
+      var q = state.query.trim();
+      if (!q) { el.hidden = true; el.innerHTML = ''; return; }
+      var n = filteredPosts().length + filteredCircles().length + filteredTests().length + filteredFeedback().length;
+      el.hidden = false;
+      var label = n === 0 ? t('search.none') : tf('search.summary', { n: n });
+      el.innerHTML = '<span>' + escHtml(label) + '</span><button class="search-clear" type="button" data-clear-search>' + escHtml(t('search.clear')) + '</button>';
+    }
+
+    function renderAll() {
+      renderStats();
+      renderCatChips();
+      renderPosts();
+      renderCircles();
+      renderTests();
+      renderPipeline();
+      renderStatusChips();
+      renderFeedback();
+      renderSteps();
+      renderSearchSummary();
+    }
+
+    /* ═══ 双语与主题 ═══ */
+    function applyStaticI18n() {
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.title = t('meta.title');
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', t('meta.description'));
+      $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+      $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+      $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      var label = $('#langLabel');
+      if (label) label.textContent = currentLang === 'zh' ? 'EN' : '中';
+    }
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'zh';
+      lsSet(LANG_KEY, currentLang);
+      applyStaticI18n();
+      renderAll();
+      setActive(currentSection);
+    }
+    function toggleLang() { setLanguage(currentLang === 'zh' ? 'en' : 'zh'); }
+    function applyThemeMeta() {
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+    }
+    function toggleTheme() {
+      var isLight = document.documentElement.classList.toggle('light');
+      lsSet(THEME_KEY, isLight ? 'light' : 'dark');
+      applyThemeMeta();
+    }
+
+    /* ═══ 导航与滚动定位 ═══ */
+    function setActive(id) {
+      if (!id) return;
+      currentSection = id;
+      $$('.nav-link').forEach(function (a) {
+        var on = a.getAttribute('data-nav') === id;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      var title = $('#pageTitle');
+      if (title) title.textContent = t('nav.' + id);
+    }
+    function initScrollSpy() {
+      if (!('IntersectionObserver' in window)) return;
+      var sections = $$('.section[id]');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    /* ═══ 弹窗 ═══ */
+    function openDetail(kind, id) {
+      var eyebrow = '', title = '', metaHtml = '', body = '', note = '';
+      if (kind === 'post') {
+        var p = POSTS.find(function (x) { return x.id === id; });
+        if (!p) return;
+        var cat = catOf(p.cat);
+        eyebrow = (cat ? textOf(cat) : '') + ' / ' + textOf(p.circle);
+        title = textOf(p.title);
+        metaHtml = '<span class="avatar" aria-hidden="true">' + escHtml(textOf(p.avatar)) + '</span>' +
+          '<span>' + escHtml(textOf(p.author)) + '</span><span aria-hidden="true">·</span>' +
+          '<span>' + escHtml(textOf(p.identity)) + '</span><span aria-hidden="true">·</span>' +
+          '<span>' + escHtml(p.date) + '</span><span aria-hidden="true">·</span>' +
+          '<span>' + escHtml(tf('dialog.metaReplies', { n: p.replies })) + '</span>';
+        body = textOf(p.body);
+        note = t('dialog.postNote');
+      } else if (kind === 'circle') {
+        var c = CIRCLES.find(function (x) { return x.id === id; });
+        if (!c) return;
+        eyebrow = 'PRODUCT CIRCLE';
+        title = textOf(c.name);
+        metaHtml = localizedList(c.tags).map(function (tag) {
+          return '<span class="tag" style="--cat-color:var(--accent-c)"><i aria-hidden="true"></i>' + escHtml(tag) + '</span>';
+        }).join('');
+        body = textOf(c.desc);
+        note = t('dialog.circleNote');
+      } else if (kind === 'feedback') {
+        var f = FEEDBACK.find(function (x) { return x.id === id; });
+        if (!f) return;
+        var st = stateOf(f.status);
+        var type = FEEDBACK_TYPES[f.type] || {};
+        eyebrow = t('dialog.metaType') + ' · ' + textOf(type);
+        title = textOf(f.title);
+        metaHtml = (st ? '<span class="status-badge" style="--st-color:' + st.color + '"><i aria-hidden="true"></i>' + escHtml(textOf(st)) + '</span>' : '') +
+          '<span>' + escHtml(t('dialog.metaType')) + ': ' + escHtml(textOf(type)) + '</span>';
+        body = textOf(f.desc);
+        note = t('dialog.feedbackNote');
+      } else {
+        return;
+      }
+      $('#detailEyebrow').textContent = eyebrow;
+      $('#detailTitle').textContent = title;
+      $('#detailMeta').innerHTML = metaHtml;
+      $('#detailBody').textContent = body;
+      $('#detailNote').textContent = note;
+      var dialog = $('#detailDialog');
+      if (dialog.open) dialog.close();
+      dialog.showModal();
+    }
+
+    function populateIdentityOptions() {
+      var select = $('#applyIdentity');
+      var opts = '<option value="">' + escHtml(t('apply.identityPh')) + '</option>';
+      opts += IDENTITIES.map(function (item, index) {
+        return '<option value="' + index + '">' + escHtml(textOf(item)) + '</option>';
+      }).join('');
+      select.innerHTML = opts;
+    }
+    function openApply(testId) {
+      var test = TESTS.find(function (x) { return x.id === testId; });
+      populateIdentityOptions();
+      $('#applyEyebrow').textContent = t('apply.eyebrow');
+      $('#applyTest').textContent = test ? tf('apply.testPrefix', { name: textOf(test.name) }) : '';
+      $('#applyError').textContent = '';
+      var form = $('#applyForm');
+      if (form) form.reset();
+      var dialog = $('#applyDialog');
+      if (dialog.open) dialog.close();
+      dialog.showModal();
+      setTimeout(function () { var input = $('#applyName'); if (input) input.focus(); }, 20);
+    }
+
+    function handleApplySubmit(event) {
+      event.preventDefault();
+      var nameInput = $('#applyName');
+      var identityInput = $('#applyIdentity');
+      var error = $('#applyError');
+      var name = nameInput.value.trim();
+      var identity = identityInput.value;
+      var message = '';
+      if (!name) message = t('apply.errorName');
+      else if (identity === '') message = t('apply.errorIdentity');
+      if (message) {
+        error.textContent = message;
+        if (!name) nameInput.focus();
+        else identityInput.focus();
+        return;
+      }
+      error.textContent = '';
+      $('#applyDialog').close();
+      toast(tf('apply.success', { name: name }));
+      $('#applyForm').reset();
+    }
+
+    /* ═══ Toast 与分享 ═══ */
+    function toast(message) {
+      var el = $('#toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+    }
+    function fallbackCopy(text) {
+      try {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function sharePage() {
+      var url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: t('meta.description'), url: url }).then(function () { return; }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(url).then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); });
+        });
+        return;
+      }
+      copyText(url).then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); });
+    }
+
+    /* ═══ 时间 ═══ */
+    function tickClock() {
+      var el = $('#clock');
+      if (!el) return;
+      var now = new Date();
+      var parts = [now.getHours(), now.getMinutes(), now.getSeconds()].map(function (n) { return String(n).padStart(2, '0'); });
+      el.textContent = parts.join(':');
+    }
+
+    /* ═══ 初始化 ═══ */
+    function init() {
+      if (inited) return;
+      inited = true;
+      if (lsGet(LANG_KEY) === 'en') currentLang = 'en';
+      applyStaticI18n();
+      applyThemeMeta();
+      renderAll();
+      populateIdentityOptions();
+
+      var app = $('#app');
+      var menuBtn = $('#menuBtn');
+      var overlay = $('#sidebarOverlay');
+      var searchInput = $('#navSearch');
+      var mq = window.matchMedia('(max-width: 768px)');
+
+      function syncMenuAria() {
+        var expanded = mq.matches ? app.classList.contains('nav-open') : !app.classList.contains('sidebar-collapsed');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+      function closeNav() { app.classList.remove('nav-open'); syncMenuAria(); }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          if (mq.matches) app.classList.toggle('nav-open');
+          else app.classList.toggle('sidebar-collapsed');
+          syncMenuAria();
+        });
+      }
+      if (overlay) overlay.addEventListener('click', closeNav);
+      if (mq.addEventListener) mq.addEventListener('change', function () { app.classList.remove('nav-open'); syncMenuAria(); });
+      else if (mq.addListener) mq.addListener(function () { app.classList.remove('nav-open'); syncMenuAria(); });
+      syncMenuAria();
+
+      $$('.nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var id = link.getAttribute('data-nav');
+          if (id) setActive(id);
+          if (mq.matches) closeNav();
+        });
+      });
+      window.addEventListener('hashchange', function () {
+        var id = location.hash.replace('#', '');
+        if ($$('.section[id]').some(function (s) { return s.id === id; })) setActive(id);
+      });
+
+      var searchTimer = null;
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(function () {
+            state.query = searchInput.value;
+            renderAll();
+          }, 120);
+        });
+      }
+      var summary = $('#searchSummary');
+      if (summary) {
+        summary.addEventListener('click', function (event) {
+          if (!event.target.closest('[data-clear-search]')) return;
+          if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+          state.query = '';
+          renderAll();
+        });
+      }
+
+      $('#catChips').addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-cat]');
+        if (!btn) return;
+        state.cat = btn.getAttribute('data-cat') || 'all';
+        renderCatChips();
+        renderPosts();
+        renderSearchSummary();
+      });
+      $('#statusChips').addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-status]');
+        if (!btn) return;
+        state.status = btn.getAttribute('data-status') || 'all';
+        renderStatusChips();
+        renderFeedback();
+        renderSearchSummary();
+      });
+      ['#postList', '#circleList', '#feedbackList'].forEach(function (selector) {
+        var el = $(selector);
+        if (!el) return;
+        el.addEventListener('click', function (event) {
+          var target = event.target.closest('[data-open-kind]');
+          if (!target) return;
+          openDetail(target.getAttribute('data-open-kind'), target.getAttribute('data-id'));
+        });
+      });
+      var testGrid = $('#testGrid');
+      if (testGrid) {
+        testGrid.addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-apply-test]');
+          if (btn) openApply(btn.getAttribute('data-apply-test'));
+        });
+      }
+
+      var detailDialog = $('#detailDialog');
+      var detailClose = $('#detailClose');
+      if (detailClose) detailClose.addEventListener('click', function () { detailDialog.close(); });
+      if (detailDialog) detailDialog.addEventListener('click', function (event) { if (event.target === detailDialog) detailDialog.close(); });
+
+      var applyDialog = $('#applyDialog');
+      var applyClose = $('#applyClose');
+      var applyCancel = $('#applyCancel');
+      if (applyClose) applyClose.addEventListener('click', function () { applyDialog.close(); });
+      if (applyCancel) applyCancel.addEventListener('click', function () { applyDialog.close(); });
+      if (applyDialog) applyDialog.addEventListener('click', function (event) { if (event.target === applyDialog) applyDialog.close(); });
+      var applyForm = $('#applyForm');
+      if (applyForm) applyForm.addEventListener('submit', handleApplySubmit);
+      ['#applyName', '#applyIdentity'].forEach(function (selector) {
+        var el = $(selector);
+        if (!el) return;
+        el.addEventListener('input', function () { var e = $('#applyError'); if (e && e.textContent) e.textContent = ''; });
+        el.addEventListener('change', function () { var e = $('#applyError'); if (e && e.textContent) e.textContent = ''; });
+      });
+
+      var themeBtn = $('#themeBtn');
+      if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      var langBtn = $('#langBtn');
+      if (langBtn) langBtn.addEventListener('click', toggleLang);
+      var shareBtn = $('#shareBtn');
+      if (shareBtn) shareBtn.addEventListener('click', sharePage);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && app.classList.contains('nav-open')) closeNav();
+      });
+
+      initScrollSpy();
+      var hash = location.hash.replace('#', '');
+      var hashTarget = $$('.section[id]').find(function (s) { return s.id === hash; });
+      setActive(hashTarget ? hash : 'overview');
+
+      tickClock();
+      setInterval(tickClock, 1000);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  </script>
+</body>
+</html>
