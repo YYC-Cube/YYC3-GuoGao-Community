@@ -7,6 +7,7 @@ import {
   sanitizeHtmlAttribute,
 } from "@/lib/make-site-settings"
 import "./styles.css"
+import { I18nRuntimeClient } from "./i18n-runtime-client"
 
 const defaultTitle = "国高 · 科研用户社区"
 const title = makeSiteSettings.title ?? defaultTitle
@@ -44,6 +45,7 @@ export const metadata: Metadata = {
       ? { follow: false, index: false }
       : undefined,
   icons,
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title,
     description,
@@ -79,6 +81,7 @@ export default function RootLayout({
             Skip to content
           </a>
         )}
+        <I18nRuntimeClient />
         <div id="root" tabIndex={-1}>
           {children}
         </div>

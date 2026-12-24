@@ -4,7 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "pnpm@10.27.0",
-  "keywords": ["yyc3-guogao-community", "ai-family", "community", "content", "coverage-gated", "forum", "social", "typescript", "yanyucloudcube", "yyc3"],
+  "keywords": [
+    "yyc3-guogao-community",
+    "ai-family",
+    "community",
+    "content",
+    "coverage-gated",
+    "forum",
+    "social",
+    "typescript",
+    "yanyucloudcube",
+    "yyc3"
+  ],
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
@@ -26,6 +37,7 @@
     "@payloadcms/richtext-lexical": "4.0.0-beta.12",
     "@payloadcms/translations": "4.0.0-beta.12",
     "@payloadcms/ui": "4.0.0-beta.12",
+    "@yyc3/i18n-core": "3.6.1",
     "graphql": "^16.8.1",
     "html-react-parser": "^6.1.13",
     "monaco-editor": "0.55.1",
