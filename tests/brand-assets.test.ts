@@ -7,7 +7,7 @@ import { BrandLogo, brandLogoSrc, brandLogoSrcSet } from '@/app/(frontend)/visua
 const publicFile = (url: string) => `public${url}`
 
 describe('web brand logo', () => {
-  it('renders the yyc3-logo-cloud mark with responsive densities', () => {
+  it('renders the yyc3-icons mark with responsive densities', () => {
     const html = renderToStaticMarkup(
       createElement(BrandLogo, { size: 44, alt: 'YYC³（言语云）品牌标识' }),
     )
@@ -25,7 +25,7 @@ describe('web brand logo', () => {
   it('uses decorative alt text by default', () => {
     const html = renderToStaticMarkup(createElement(BrandLogo, { size: 36 }))
     expect(html).toContain('alt=""')
-    expect(brandLogoSrc).toBe('/yyc3-logo-cloud/android/mipmap-xxxhdpi/ic_launcher.png')
+    expect(brandLogoSrc).toBe('/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png')
   })
 
   it('resolves every logo density to a non-empty brand asset', () => {
@@ -34,7 +34,7 @@ describe('web brand logo', () => {
       ...brandLogoSrcSet.split(',').map((entry) => entry.trim().split(' ')[0]),
     ]
     for (const url of urls) {
-      expect(url.startsWith('/yyc3-logo-cloud/')).toBe(true)
+      expect(url.startsWith('/yyc3-icons/')).toBe(true)
       const file = publicFile(url)
       expect(existsSync(file)).toBe(true)
       expect(statSync(file).size).toBeGreaterThan(0)
@@ -56,14 +56,15 @@ describe('web brand logo', () => {
     const layout = readFileSync('src/app/(frontend)/layout.tsx', 'utf8')
     const iconUrls = [...layout.matchAll(/url:\s*"([^"]+)"/g)].map((match) => match[1])
     expect(iconUrls.length).toBeGreaterThanOrEqual(4)
-    for (const url of [...iconUrls, '/favicon.ico']) {
+    for (const url of [...iconUrls, '/yyc3-icons/favicon/favicon.ico']) {
       const file = publicFile(url)
       expect(existsSync(file)).toBe(true)
       expect(statSync(file).size).toBeGreaterThan(0)
     }
-    const ico = readFileSync(publicFile('/favicon.ico'))
+    const ico = readFileSync(publicFile('/yyc3-icons/favicon/favicon.ico'))
     expect(ico.readUInt16LE(0)).toBe(0)
     expect(ico.readUInt16LE(2)).toBe(1)
     expect(layout).not.toContain('favicon.svg')
+    expect(layout).not.toContain('/yyc3-logo-cloud/')
   })
 })

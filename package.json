@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "packageManager": "pnpm@10.27.0",
+  "keywords": ["yyc3-guogao-community", "ai-family", "community", "content", "coverage-gated", "forum", "social", "typescript", "yanyucloudcube", "yyc3"],
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",

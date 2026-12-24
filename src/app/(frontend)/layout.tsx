@@ -22,14 +22,14 @@ const icons: Metadata["icons"] = favicon
   ? { icon: favicon }
   : {
       icon: [
-        { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
-        { url: "/yyc3-logo-cloud/windows/windows/icon-16.png", sizes: "16x16", type: "image/png" },
-        { url: "/yyc3-logo-cloud/windows/windows/icon-32.png", sizes: "32x32", type: "image/png" },
-        { url: "/yyc3-logo-cloud/windows/windows/icon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/yyc3-icons/favicon/favicon.ico", sizes: "any", type: "image/x-icon" },
+        { url: "/yyc3-icons/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+        { url: "/yyc3-icons/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/yyc3-icons/favicon/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       ],
-      shortcut: "/favicon.ico",
+      shortcut: "/yyc3-icons/favicon/favicon.ico",
       apple: [
-        { url: "/yyc3-logo-cloud/ios/AppIcon.appiconset/Icon-App-60x60@3x.png", sizes: "180x180", type: "image/png" },
+        { url: "/yyc3-icons/web/favicon-180.png", sizes: "180x180", type: "image/png" },
       ],
     }
 
